@@ -60,6 +60,8 @@
     </script>
     <script defer src="projects_data.js?v=v4"></script>
     <script defer src="site.js"></script>
+    <script defer src="scenarios.js"></script>
+    <script defer src="demos.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
@@ -138,19 +140,19 @@
         <a class="display disk" href="https://github.com/sudhanshu1402/keel" aria-label="keel on GitHub"><div aria-hidden="true"><i></i><span>keel</span></div></a>
         <h3><a href="https://github.com/sudhanshu1402/keel">keel</a></h3>
         <p>Resume a TypeScript workflow after a crash without repeating steps it already saved.</p>
-        <div class="links"><a href="https://github.com/sudhanshu1402/keel">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/keel">npm ↗</a></div>
+        <div class="links"><a class="try" href="#demo/keel" aria-label="Try keel demo">Try demo</a><a href="https://github.com/sudhanshu1402/keel">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/keel">npm ↗</a></div>
       </article>
       <article>
         <a class="display printer" href="https://github.com/sudhanshu1402/receipts" aria-label="receipts on GitHub"><div aria-hidden="true"><span><b>TESTS PASS</b><i>npm test</i><strong>FAILED</strong></span></div></a>
         <h3><a href="https://github.com/sudhanshu1402/receipts">receipts</a></h3>
         <p>Check an AI agent’s claims against its transcript, down to the test it said passed.</p>
-        <div class="links"><a href="https://github.com/sudhanshu1402/receipts">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/receipts">npm ↗</a></div>
+        <div class="links"><a class="try" href="#demo/receipts" aria-label="Try receipts demo">Try demo</a><a href="https://github.com/sudhanshu1402/receipts">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/receipts">npm ↗</a></div>
       </article>
       <article>
         <a class="display keycap" href="https://github.com/sudhanshu1402/nocap" aria-label="nocap on GitHub"><div aria-hidden="true"><span>?</span></div></a>
         <h3><a href="https://github.com/sudhanshu1402/nocap">nocap</a></h3>
         <p>Review risky commands in your terminal before Claude Code runs them.</p>
-        <div class="links"><a href="https://github.com/sudhanshu1402/nocap">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/nocap">npm ↗</a></div>
+        <div class="links"><a class="try" href="#demo/nocap" aria-label="Try nocap demo">Try demo</a><a href="https://github.com/sudhanshu1402/nocap">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/nocap">npm ↗</a></div>
       </article>
     </div>
   </section>
@@ -166,11 +168,11 @@
   <section class="section split" id="reference">
     <div><h2>Reference builds</h2><a class="external" href="https://sudhanshu1402.github.io/system-design-portal/">System design notes<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
     <div class="notes">
-      <details><summary>SAML and SCIM</summary><p>A tenant rotates a signing certificate. The sign-in flow reads the tenant configuration for each request so the next login can use the new certificate.</p><div class="links"><a href="https://github.com/sudhanshu1402/enterprise-auth-stack">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/auth-stack/">Design notes ↗</a></div></details>
-      <details><summary>Redis and BullMQ</summary><p>A slow email provider can hold an API request open. The API queues the work and returns immediately while a worker handles retries.</p><div class="links"><a href="https://github.com/sudhanshu1402/distributed-queue-engine">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/queue-engine/">Design notes ↗</a></div></details>
-      <details><summary>Regional writes in MongoDB</summary><p>A write targets the wrong region for a tenant. The service checks the region before storing the document and rejects a mismatch.</p><div class="links"><a href="https://github.com/sudhanshu1402/multi-region-mongo-patterns">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/mongo-sharding/">Design notes ↗</a></div></details>
-      <details><summary>OpenTelemetry and Pino</summary><p>A log line alone can be hard to trace. The logger includes trace and span IDs to connect a message to its request.</p><div class="links"><a href="https://github.com/sudhanshu1402/otel-sdk-node">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/tracing-sdk/">Design notes ↗</a></div></details>
-      <details><summary>Validating model output</summary><p>A model returns malformed output. The pipeline checks it against a schema before accepting a result.</p><div class="links"><a href="https://github.com/sudhanshu1402/llm-assessment-pipeline">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/llm-pipeline/">Design notes ↗</a></div></details>
+      <div class="reference-row"><details><summary>SAML and SCIM</summary><p>A tenant rotates a signing certificate. The sign-in flow reads the tenant configuration for each request so the next login can use the new certificate.</p><div class="links"><a href="https://github.com/sudhanshu1402/enterprise-auth-stack">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/auth-stack/">Design notes ↗</a></div></details><a class="try" href="#demo/enterprise-auth-stack" aria-label="Try enterprise-auth-stack demo">Try demo</a></div>
+      <div class="reference-row"><details><summary>Redis and BullMQ</summary><p>A slow email provider can hold an API request open. The API queues the work and returns immediately while a worker handles retries.</p><div class="links"><a href="https://github.com/sudhanshu1402/distributed-queue-engine">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/queue-engine/">Design notes ↗</a></div></details><a class="try" href="#demo/distributed-queue-engine" aria-label="Try distributed-queue-engine demo">Try demo</a></div>
+      <div class="reference-row"><details><summary>Regional writes in MongoDB</summary><p>A write targets the wrong region for a tenant. The service checks the region before storing the document and rejects a mismatch.</p><div class="links"><a href="https://github.com/sudhanshu1402/multi-region-mongo-patterns">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/mongo-sharding/">Design notes ↗</a></div></details><a class="try" href="#demo/multi-region-mongo-patterns" aria-label="Try multi-region-mongo-patterns demo">Try demo</a></div>
+      <div class="reference-row"><details><summary>OpenTelemetry and Pino</summary><p>A log line alone can be hard to trace. The logger includes trace and span IDs to connect a message to its request.</p><div class="links"><a href="https://github.com/sudhanshu1402/otel-sdk-node">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/tracing-sdk/">Design notes ↗</a></div></details><a class="try" href="#demo/otel-sdk-node" aria-label="Try otel-sdk-node demo">Try demo</a></div>
+      <div class="reference-row"><details><summary>Validating model output</summary><p>A model returns malformed output. The pipeline checks it against a schema before accepting a result.</p><div class="links"><a href="https://github.com/sudhanshu1402/llm-assessment-pipeline">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/llm-pipeline/">Design notes ↗</a></div></details><a class="try" href="#demo/llm-assessment-pipeline" aria-label="Try llm-assessment-pipeline demo">Try demo</a></div>
     </div>
   </section>
   <section class="section" id="archive">
@@ -184,6 +186,103 @@
     <noscript>Enable JavaScript to search the project archive.</noscript>
   </section>
 </main>
+<dialog id="project-demo" aria-labelledby="demo-heading" aria-describedby="example-description">
+  <div class="demo-shell">
+    <div class="demo-bar">
+      <strong>Project demos</strong><span data-part="page"></span>
+      <button type="button" data-part="close" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <div class="demo-content">
+      <h2 id="demo-heading" data-part="heading"></h2>
+      <p data-part="lead" id="example-description"></p>
+      <div class="device" data-part="device">
+        <div class="plate" aria-hidden="true"><b data-part="name"></b><span data-part="model"></span><i class="vent"></i><i class="led"></i></div>
+        <div class="bezel">
+          <div class="screen">
+            <svg viewBox="0 0 15 15" class="parcel" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" data-part="pixel"/></svg>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="tiny">Simulation</div>
+              <strong data-part="title"></strong>
+              <div data-part="sub"></div>
+            </div>
+          </div>
+        </div>
+        <div class="keys">
+          <button type="button" data-part="left"></button>
+          <button type="button" data-part="right"></button>
+          <button type="button" data-part="reset" aria-label="Reset simulation" title="Reset simulation"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+        </div>
+      </div>
+      <div class="experiment" data-case="receipts" hidden>
+        <div class="paper-feed">
+          <div class="slip">
+            <b>receipts</b><span>AGENT REPORT</span>
+            <p>“Tests pass.”</p>
+            <div>npm test <strong data-exit>?</strong></div>
+            <i data-verdict>UNCHECKED</i>
+            <div class="bar-code"></div>
+          </div>
+        </div>
+        <div class="results"><span>Test result</span><button data-action="left">Fail</button><button data-action="right">Pass</button></div>
+      </div>
+      <div class="experiment" data-case="nocap" hidden>
+        <div class="request"><div><small>HIGH RISK</small><span>nocap</span></div><strong data-label></strong><code data-sub></code></div>
+        <div class="keyboard">
+          <button data-action="left"><span>×</span>Deny</button>
+          <button data-action="right"><span>↵</span>Allow</button>
+        </div>
+        <button class="again" data-action="reset" hidden>New request ↻</button>
+      </div>
+      <div class="experiment" data-case="distributed-queue-engine" hidden>
+        <div class="dispatch"><span>OUTBOX</span><span data-sub></span></div>
+        <strong data-label></strong>
+        <div class="rail" aria-hidden="true">
+          <div><i>1</i><span>+5s</span><i>2</i><span>+10s</span><i>3</i></div>
+          <b></b>
+        </div>
+        <div class="transport"><button data-action="left">Fail send</button><button data-action="right">Deliver</button><button data-action="reset" aria-label="Reset delivery">↻</button></div>
+      </div>
+      <div class="experiment" data-case="enterprise-auth-stack" hidden>
+        <div class="badge">
+          <div class="slot"></div>
+          <small>SAML &nbsp; / &nbsp; IDENTITY</small>
+          <div class="identity"><div class="portrait" aria-hidden="true"></div><div><span>Role</span><b data-role>member</b></div></div>
+          <div class="bar-code"></div>
+        </div>
+        <button class="group-toggle" role="switch" aria-checked="false" data-toggle>Admin group <span></span></button>
+      </div>
+      <div class="experiment" data-case="multi-region-mongo-patterns" hidden>
+        <div class="folder">EU tenant</div>
+        <svg viewBox="0 0 400 72" fill="none" stroke-width="3" aria-hidden="true"><path d="M200 0V16Q200 30 184 30H115Q93 30 93 52V72"/><path d="M200 0V16Q200 30 216 30H285Q307 30 307 52V72"/></svg>
+        <div class="regions"><button data-action="left" aria-label="Write to USA"><span class="store"></span>USA</button><button data-action="right" aria-label="Write to EU"><span class="store"></span>EU</button></div>
+        <b data-region>Choose a write region</b>
+      </div>
+      <div class="experiment" data-case="otel-sdk-node" hidden>
+        <div class="timeline">
+          <div>REQUEST TRACE <span>aaaa</span></div>
+          <p>HTTP <i></i></p><p>Worker <i></i></p><p>Log <i></i></p>
+        </div>
+        <button class="group-toggle" data-toggle role="switch" aria-checked="false">Active span <span></span></button>
+        <pre><code data-log></code></pre>
+      </div>
+      <div class="experiment" data-case="llm-assessment-pipeline" hidden>
+        <div class="answer-sheet">
+          <small>ANSWER KEY</small><strong>Mark one option</strong>
+          <div class="answers" role="group" aria-label="Mark answers as correct">
+            <button aria-pressed="true">A</button><button aria-pressed="true">B</button><button aria-pressed="false">C</button><button aria-pressed="false">D</button>
+          </div>
+          <div class="mark"><em data-grade>Invalid</em><span data-total>2 marked</span></div>
+        </div>
+      </div>
+      <p data-part="note" role="status"></p>
+      <div class="links"><a data-part="source"></a><a data-part="test">View test ↗</a></div>
+    </div>
+    <div class="demo-bar">
+      <button type="button" data-part="prev">← Previous</button>
+      <button type="button" data-part="next">Next demo →</button>
+    </div>
+  </div>
+</dialog>
 <footer class="wrap">
   <a class="contact" href="mailto:sudhanshusingh1402@gmail.com">sudhanshusingh1402@gmail.com<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   <div class="links"><a href="https://github.com/sudhanshu1402">GitHub ↗</a><a href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
