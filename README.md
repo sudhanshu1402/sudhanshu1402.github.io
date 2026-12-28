@@ -12,6 +12,12 @@ Click **Crash worker** after the simulated charge. Reload the tab, then click **
 
 The browser simulates the workflow locally and uses session storage when available. No payment or order leaves the page. [The recovery test in keel](https://github.com/sudhanshu1402/keel/blob/1221c142d94919275a99a623e8c5dcb0840f7895/tests/recovery.test.ts#L43-L81) exercises the actual runtime.
 
+## Project demos
+
+Use **Try demo** beside any package or reference build. Each simulation links to the test behind it. The controls run locally on sample data. They never execute commands, send messages, make model calls or write to a database.
+
+A link such as [receipts](https://sudhanshu1402.github.io/#demo/receipts) opens its example directly. The route comes from the project ID in `scenarios.js`. Each project has its own controls, from changing an identity group to editing an answer key. `demos.js` manages the dialog and navigation.
+
 ## Projects
 
 ![Keel, receipts and nocap with links to source and npm](assets/screens/featured.png)
@@ -28,7 +34,7 @@ Run `python3 -m http.server 8000` from the repository root, then visit `http://l
 
 ## Checks and publishing
 
-Run `node --test scripts/portfolio.test.mjs` for the local interaction tests. Run `node scripts/check-links.mjs` to check project destinations and external links. Some sites block scripted requests, so check reported failures in a browser too.
+Run `node --test scripts/*.test.mjs` for the local interaction tests. Run `node scripts/check-links.mjs` to check project destinations and external links. Some sites block scripted requests, so check reported failures in a browser too.
 
 The Pages workflow publishes the repository on a push to the default branch. The link checker runs separately. The screenshot helper is in `scripts/make-screens.sh`.
 
