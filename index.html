@@ -51,7 +51,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=lab1">
     <script>
       try {
         const theme = localStorage.getItem('theme');
@@ -60,8 +60,10 @@
     </script>
     <script defer src="projects_data.js?v=v4"></script>
     <script defer src="site.js"></script>
-    <script defer src="scenarios.js"></script>
-    <script defer src="demos.js"></script>
+    <script defer src="scenarios.js?v=lab1"></script>
+    <script defer src="demos.js?v=lab1"></script>
+    <script defer src="lab/results.js"></script>
+    <script defer src="lab/chart.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
@@ -78,7 +80,7 @@
   </a>
   <nav aria-label="Main">
     <a href="#systems">Projects</a>
-    <a href="#work">Work</a>
+    <a href="#lab">Lab</a><a href="#work">Work</a>
     <a href="#archive">Archive</a>
     <a class="external" href="https://github.com/sudhanshu1402">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </nav>
@@ -87,7 +89,7 @@
   </button>
   <button type="button" class="menu" aria-controls="mobile-links" aria-expanded="false">Menu</button>
   <nav id="mobile-links" aria-label="Mobile" hidden>
-    <a href="#systems">Projects</a><a href="#work">Work</a><a href="#archive">Archive</a>
+    <a href="#systems">Projects</a><a href="#lab">Lab</a><a href="#work">Work</a><a href="#archive">Archive</a>
     <a href="https://github.com/sudhanshu1402">GitHub ↗</a>
   </nav>
 </header>
@@ -100,6 +102,7 @@
       <div class="actions">
         <a class="solid" href="mailto:sudhanshusingh1402@gmail.com">Email me<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         <a class="external" href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="external" href="Sudhanshu-Singh.pdf" download>Résumé <span>PDF</span></a>
       </div>
     </div>
     <figure aria-label="Interactive simulation of keel workflow recovery">
@@ -128,8 +131,8 @@
           <button type="button" id="reset" disabled aria-label="Reset demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
         </div>
       </div>
-      <figcaption><span id="hint">Crash the worker, then restart it.</span><a class="external" href="https://github.com/sudhanshu1402/keel/blob/1221c142d94919275a99a623e8c5dcb0840f7895/tests/recovery.test.ts#L43-L81">View test<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
-      <noscript>Enable JavaScript to try the simulation. The linked test shows how the workflow resumes after a crash.</noscript>
+      <figcaption><span id="hint">Crash the worker, then restart it.</span><button type="button" id="choose-crash">Choose crash point →</button></figcaption>
+      <noscript>Enable JavaScript to try the simulation. The recovery test in the keel repository shows how the workflow resumes.</noscript>
     </figure>
   </section>
 
@@ -157,12 +160,70 @@
     </div>
   </section>
 
+  <section class="section split" id="lab" aria-labelledby="lab-title">
+    <div class="lab-copy">
+      <div class="eyebrow"><i></i>MongoDB lab</div>
+      <h2 id="lab-title">Same rows. <br>Less to <em>sort.</em></h2>
+      <p>A list needs just two fields. What happens if I drop a long notes field before sorting instead of after?</p>
+      <p>Both queries returned the same 25 rows in the same order. Change the sample size or compare how long each query took.</p>
+    </div>
+    <div>
+      <div class="bench">
+        <div class="bench-top"><span>Synthetic documents</span>
+          <div class="segments" role="group" aria-label="Number of documents">
+            <button data-size="2000">2,000</button><button data-size="8000">8,000</button><button data-size="20000">20,000</button>
+          </div>
+        </div>
+        <div class="readout" role="status" aria-atomic="true">
+          <div><b id="delta"></b><span id="delta-label"></span></div>
+          <div class="measure" id="full"><div>All fields <strong></strong></div><div class="track"><i></i></div></div>
+          <div class="measure" id="slim"><div>Two fields <strong></strong></div><div class="track"><i></i></div></div>
+        </div>
+        <div class="segments metric" role="group" aria-label="Compare">
+          <button data-unit="bytes">Estimated sort size</button><button data-unit="ms">Median time</button>
+        </div>
+        <noscript>Enable JavaScript to compare the saved measurements, or download the raw results below.</noscript>
+      </div>
+      <details class="method">
+        <summary>How I measured it</summary>
+        <p>I generated rows inside MongoDB with a row number, a sort key and a notes field of about 2 KB. I moved one projection across the sort and kept the same deep page, skipping 90% of the rows. Neither sort used disk.</p>
+        <p>Sort size is MongoDB’s estimate of bytes sorted. Time is the median of 12 local runs after two warm-ups per query, alternating which ran first. It includes generating rows and returning the page. Hardware and query plans can change the timings.</p>
+        <p>MongoDB 8.3.9, mongosh 2.14.3, macOS on Apple silicon. These are recorded measurements on synthetic data. To reproduce them, download the script and run this against a local MongoDB instance.</p>
+        <code>mongosh --norc --quiet mongodb://127.0.0.1:27017/test --file sort.js</code>
+        <div class="links"><a href="lab/sort.js" download>Benchmark script ↓</a><a href="lab/results.js" download>Raw results ↓</a></div>
+      </details>
+    </div>
+  </section>
+
   <section class="section split" id="work">
     <div><h2>At Testlify</h2><p class="role">Backend developer</p></div>
-    <div class="notes">
-      <article><h3>A slow query with the right indexes</h3><p>MongoDB was sorting whole documents in memory. I sped up the list API by reducing the data it had to sort.</p></article>
-      <article><h3>Retries without duplicate updates</h3><p>I built a renewal sync from Chargebee to HubSpot. A lock keeps jobs for the same subscription from overlapping. Idempotent writes make retries safe.</p></article>
-      <article><h3>Finding the failing service</h3><p>I built health checks inside our OpenTelemetry SDK to help identify which external service is failing.</p></article>
+    <div class="notes choices">
+      <article>
+        <h3>A slow query with the right indexes</h3>
+        <p>MongoDB was sorting whole documents in memory. I sped up the list API by reducing the data it had to sort.</p>
+        <details><summary>Why shrink the sort?</summary>
+          <div class="flow"><span>Full document</span><i></i><span>Keep list fields</span><i></i><b>Sort</b></div>
+          <p>An index can help find the rows while the sort still has to carry every field. I’d first check which fields the page, filters and sort actually need. Drop a sort key too early and the order can change.</p>
+          <a href="#lab">Compare the synthetic queries ↑</a>
+        </details>
+      </article>
+      <article>
+        <h3>Retries without duplicate updates</h3>
+        <p>I built a renewal sync from Chargebee to HubSpot. A lock keeps jobs for the same subscription from overlapping. Idempotent writes make retries safe.</p>
+        <details><summary>Why isn’t a lock enough?</summary>
+          <div class="flow"><span>Write lands</span><i></i><span>Reply lost</span><i></i><b>Retry</b></div>
+          <p>Imagine a write succeeds but the reply times out. The next job can acquire the lock and repeat that write. An idempotent write leaves the same result, even on a second attempt.</p>
+        </details>
+      </article>
+      <article>
+        <h3>Finding the failing service</h3>
+        <p>I built health checks inside our OpenTelemetry SDK to help identify which external service is failing.</p>
+        <details><summary>What does a health check miss?</summary>
+          <div class="flow"><span>API responds</span><i></i><span>Check service</span><i></i><b>Timeout</b></div>
+          <p>An API can respond while a dependency times out. Checking each service helps narrow the search. A healthy check alone can’t tell me why an earlier request failed. For that, I’d follow the trace.</p>
+          <a href="#reference">Explore the tracing example ↓</a>
+        </details>
+      </article>
     </div>
   </section>
   <section class="section split" id="reference">
@@ -195,6 +256,14 @@
     <div class="demo-content">
       <h2 id="demo-heading" data-part="heading"></h2>
       <p data-part="lead" id="example-description"></p>
+      <div data-part="timing" hidden>
+        <div class="segments" role="group" aria-label="Crash point">
+          <button type="button" data-point="start">Before charge</button>
+          <button type="button" data-point="gap">Before save</button>
+          <button type="button" data-point="saved">After save</button>
+        </div>
+        <label><input type="checkbox" data-part="dedupe" checked> Provider checks for a repeat key</label>
+      </div>
       <div class="device" data-part="device">
         <div class="plate" aria-hidden="true"><b data-part="name"></b><span data-part="model"></span><i class="vent"></i><i class="led"></i></div>
         <div class="bezel">
@@ -275,7 +344,7 @@
         </div>
       </div>
       <p data-part="note" role="status"></p>
-      <div class="links"><a data-part="source"></a><a data-part="test">View test ↗</a></div>
+      <div class="links"><a data-part="source"></a><a data-part="guarantee" href="https://github.com/sudhanshu1402/keel#delivery-guarantee" hidden>Delivery guarantee ↗</a><a data-part="test">View test ↗</a></div>
     </div>
     <div class="demo-bar">
       <button type="button" data-part="prev">← Previous</button>

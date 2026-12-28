@@ -6,20 +6,42 @@ let activeDemo = 0;
 let returnHash = '';
 let opener;
 
-function setPanelState(step) {
-  const demo = scenarios[activeDemo];
-  const state = demo.states[step];
-  const panel = demoView('device');
-  panel.dataset.state = state.tone === 'alert' ? 'stopped' : 'normal';
-  demoView('title').textContent = state.title;
-  demoView('sub').textContent = state.sub;
-  demoView('note').textContent = state.note;
+function orderAt(point, dedupe, step) {
+  if (point === 'saved') return { ...scenarios.find(demo => demo.id === 'keel').states[step], duplicate: false };
+  const charged = point !== 'start';
+  const retried = step === 2;
+  const duplicate = retried && charged && !dedupe;
+  const charges = Number(charged) + Number(retried && (!charged || !dedupe));
+  let title = charged ? 'Not saved yet' : 'Order received';
+  let note = charged ? 'The provider charged once. The worker hasn’t saved the result yet.' :
+    'The worker has the order. It hasn’t sent the charge yet.';
+  if (step === 1) {
+    title = 'Worker stopped';
+    note = charged ? 'There’s no saved result. On restart the worker will request the charge again.' :
+      'Nothing was charged. Restart to run the first step.';
+  } else if (step === 2) {
+    title = duplicate ? 'Charged twice' : 'Order shipped';
+    note = !charged ? 'The first charge ran on restart, followed by shipping.' :
+      duplicate ? 'The provider ignored the key and charged again. Turn on the key check and try again.' :
+      'The retry used the same idempotency key. The provider returned the original charge and the order shipped.';
+  }
+  return { title, note, duplicate, sub: charges + (charges === 1 ? ' charge' : ' charges') +
+    (step === 2 ? ' · 1 shipment' : ' · 0 shipments') };
+}
+
+function setPanelState(step, point) {
+  const state = scenarios[activeDemo].states[step];
+  const result = orderAt(point, demoView('dedupe').checked, step);
+  demoView('device').dataset.state = state.tone === 'alert' || result.duplicate ? 'stopped' : 'normal';
+  demoView('title').textContent = result.title;
+  demoView('sub').textContent = result.sub;
+  demoView('note').textContent = result.note;
   const buttons = [demoView('left'), demoView('right'), demoView('reset')];
   const targets = [state.left, state.right, step === 0 ? null : 0];
   const trigger = buttons.indexOf(document.activeElement);
   for (const [i, button] of buttons.entries()) {
     button.disabled = targets[i] === null;
-    button.onclick = button.disabled ? null : () => setPanelState(targets[i]);
+    button.onclick = button.disabled ? null : () => setPanelState(targets[i], point);
   }
   if (trigger >= 0 && buttons[trigger].disabled) buttons.find(btn => !btn.disabled).focus({ preventScroll: true });
 }
@@ -30,8 +52,22 @@ function showExperiment(demo) {
   const stage = stations.find(node => node.dataset.case === demo.id);
   for (const node of stations) node.hidden = node !== stage;
   demoView('device').hidden = !!stage;
+  const timing = demoView('timing');
+  timing.hidden = demoView('guarantee').hidden = !!stage;
   if (!stage) {
-    setPanelState(0);
+    const points = [...timing.querySelectorAll('button')];
+    const key = demoView('dedupe');
+    key.checked = true;
+    function choose(point) {
+      for (const button of points) {
+        button.setAttribute('aria-pressed', String(button.dataset.point === point));
+        button.onclick = () => choose(button.dataset.point);
+      }
+      key.disabled = point !== 'gap';
+      key.onchange = () => setPanelState(0, point);
+      setPanelState(0, point);
+    }
+    choose('gap');
     return;
   }
   const get = selector => stage.querySelector(selector);
@@ -137,6 +173,11 @@ for (const link of document.querySelectorAll('a[href^="#demo/"]')) {
     returnHash = location.hash;
   });
 }
+document.getElementById('choose-crash').onclick = event => {
+  opener = event.currentTarget;
+  returnHash = location.hash;
+  location.hash = 'demo/keel';
+};
 demoView('prev').onclick = () => visitDemo((activeDemo + scenarios.length - 1) % scenarios.length);
 demoView('next').onclick = () => visitDemo((activeDemo + 1) % scenarios.length);
 demoView('close').onclick = () => demoDialog.close();
