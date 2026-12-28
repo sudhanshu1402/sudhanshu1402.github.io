@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One job finished. Why did the other lose its lock? | Sudhanshu Singh</title>
+<meta name="description" content="How a graceful shutdown can stop lock renewal while work is still in flight, and how to test the ordering without a long sleep.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/drain/">
+<meta property="og:title" content="One job finished. Why did the other lose its lock?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="How a graceful shutdown can stop lock renewal while work is still in flight, and how to test the ordering without a long sleep.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/drain/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / BullMQ</div>
+<h1>One job finished. Why did the other lose its lock?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>Two jobs are running. The worker gets a shutdown request. The first job finishes, the second is still busy, and the worker stops renewing both locks.</p>
+<p>That’s the failure described in <a href="https://github.com/taskforcesh/bullmq/issues/5456">BullMQ’s Python worker issue</a>. The second job can finish its work and still fail to record completion if its lock expires.</p>
+<h2>Two meanings of empty</h2>
+<p>In the worker loop, one collection holds jobs returned by the latest batch of finished tasks. Another holds tasks that are still running. A processor can finish without returning a new job.</p>
+<figure><code>Shutdown requested
+  A   finished    no next job
+  B   running     needs renewal
+
+New jobs         0
+Pending tasks    1</code><figcaption>At this point the worker should stop fetching work and keep renewing B’s lock.</figcaption></figure>
+<p>The original exit condition allowed either collection to be empty. I changed it to wait for the pending task set to empty after any newly fetched jobs have been scheduled.</p>
+<h2>Control the order</h2>
+<p>I gave each task a gate. I requested shutdown, opened A’s gate and checked that the lock manager stayed open. Then I opened B’s gate and checked that shutdown closed the manager.</p>
+<p>The first check failed against the original code. It passed after the change. The backend was mocked, so this test covers the order of shutdown events. It doesn’t establish that Redis renewed a real lock.</p>
+<p>The next check I’d run is a job that lasts longer than its original lock, with a second worker watching for stalled work. I’d want to see the long job complete once and no second delivery.</p>
+<div class="links"><a href="https://github.com/taskforcesh/bullmq/pull/5462">Proposed patch and regression test ↗</a><a href="../queue/">Read about queue capacity →</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../replay/">Next note →</a></footer>
+</body></html>

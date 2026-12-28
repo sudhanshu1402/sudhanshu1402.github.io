@@ -1,6 +1,7 @@
 // Checks every actionUrl in projects_data.js plus the links in index.html.
 // Six dead /personal-projects/ URLs shipped unnoticed because nothing did this.
 // Run: node scripts/check-links.mjs
+import { verifyPackage } from './npm-link.mjs';
 import { readFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
@@ -25,6 +26,10 @@ async function probe(url) {
       if (res.ok) return;
       // github.com answers 405 to HEAD on some paths; retry once with GET.
       if (method === 'HEAD' && (res.status === 405 || res.status === 403)) continue;
+      if (method === 'GET' && res.status === 403 && await verifyPackage(url)) {
+        console.warn('Website returned 403. Package verified via npm registry:', url);
+        return;
+      }
       failures.push(`${res.status} ${url}`);
       return;
     } catch (err) {

@@ -28,7 +28,7 @@ document.addEventListener('keydown', event => {
 function recoveryDemo() {
   const key = 'keel.order.demo.v1';
   const labels = {
-    ready: ['Charge saved', 'Crash the worker, then restart it.'],
+    ready: ['Charge saved', 'Crash it, then restart.'],
     stopped: ['Worker stopped', 'Restart to finish the order.'],
     shipped: ['Order shipped', 'One charge. One shipment.']
   };

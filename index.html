@@ -7,6 +7,7 @@
     <meta name="description" content="Sudhanshu Singh builds APIs and background jobs in Node.js and TypeScript. Try a workflow recovery demo and explore his open-source projects.">
     <meta name="color-scheme" content="dark light">
 
+    <link rel="alternate" type="application/rss+xml" title="Sudhanshu Singh | Engineering notes" href="notes/feed.xml">
     <link rel="canonical" href="https://sudhanshu1402.github.io/">
     <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
@@ -51,7 +52,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="site.css?v=crash1">
+    <link rel="stylesheet" href="site.css?v=notes2">
     <script>
       try {
         const theme = localStorage.getItem('theme');
@@ -59,7 +60,7 @@
       } catch {}
     </script>
     <script defer src="projects_data.js?v=v4"></script>
-    <script defer src="site.js"></script>
+    <script defer src="site.js?v=notes2"></script>
     <script defer src="scenarios.js?v=lab1"></script>
     <script defer src="demos.js?v=lab1"></script>
     <script defer src="lab/results.js"></script>
@@ -81,7 +82,7 @@
   <nav aria-label="Main">
     <a href="studio/">On call</a><a href="#systems">Projects</a>
     <a href="#lab">Lab</a><a href="#work">Work</a>
-    <a href="#archive">Archive</a>
+    <a href="#writing">Writing</a>
     <a class="external" href="https://github.com/sudhanshu1402">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </nav>
   <button class="theme" id="theme" type="button" aria-label="Toggle color theme" title="Toggle color theme">
@@ -89,7 +90,7 @@
   </button>
   <button type="button" class="menu" aria-controls="mobile-links" aria-expanded="false">Menu</button>
   <nav id="mobile-links" aria-label="Mobile" hidden>
-    <a href="studio/">On call</a><a href="#systems">Projects</a><a href="#lab">Lab</a><a href="#work">Work</a><a href="#archive">Archive</a>
+    <a href="studio/">On call</a><a href="#systems">Projects</a><a href="#lab">Lab</a><a href="#work">Work</a><a href="#writing">Writing</a>
     <a href="https://github.com/sudhanshu1402">GitHub ↗</a>
   </nav>
 </header>
@@ -98,7 +99,7 @@
     <div class="summary">
       <div class="eyebrow"><i></i>Backend developer</div>
       <h1 id="title">I build backends<br>that <em>recover.<svg viewBox="0 0 290 20" aria-hidden="true"><path d="M4 16 Q115 -3 283 9 M245 10 Q211 10 167 17"/></svg></em></h1>
-      <p>I build APIs and background jobs at <strong>Testlify</strong> with Node.js and TypeScript. My open-source tools help workflows recover and keep AI agents in check.</p>
+      <p>I build APIs and background jobs at <strong>Testlify</strong> with Node.js and TypeScript. I also built <a class="inline-keel" href="studio/#play">Keel</a> to resume interrupted workflows.</p>
       <div class="actions">
         <a class="solid" href="mailto:sudhanshusingh1402@gmail.com">Email me<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         <a class="external" href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
@@ -131,7 +132,7 @@
           <button type="button" id="reset" disabled aria-label="Reset demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
         </div>
       </div>
-      <figcaption><span id="hint">Crash the worker, then restart it.</span><button type="button" id="choose-crash">Choose crash point →</button></figcaption>
+      <figcaption><span id="hint">Crash it, then restart.</span><button type="button" id="choose-crash">Choose crash point →</button></figcaption>
       <noscript>Enable JavaScript to try the simulation. The recovery test in the keel repository shows how the workflow resumes.</noscript>
     </figure>
   </section>
@@ -143,7 +144,7 @@
   </section>
 
   <div class="report-strip">
-    <a href="recovery/"><strong>1,000 worker crashes.</strong> Where did the extra deliveries come from? ↗</a>
+    <a href="recovery/"><strong>1,000 worker crashes.</strong> How retries produced 250 extra deliveries in a local experiment ↗</a>
     <a href="recovery/#film">Watch in 60 seconds →</a>
   </div>
 
@@ -238,8 +239,10 @@
     </div>
   </section>
   <section class="section split" id="writing">
-    <div><h2>Engineering notes</h2><p class="role">Three decisions from my projects.</p></div>
+    <div><h2>Engineering notes</h2><p class="role"><a href="notes/feed.xml">RSS feed ↗</a> &nbsp; · &nbsp; <a href="#archive">Project archive ↓</a></p></div>
     <div class="reading-list">
+      <a href="notes/leases/"><span>Keel / Experiment</span>Why does a restarted worker have to wait?</a>
+      <a href="notes/drain/"><span>BullMQ / Debugging</span>One job finished. Why did the other lose its lock?</a>
       <a href="notes/replay/"><span>Keel</span>What if the charge lands before the save?</a>
       <a href="notes/queue/"><span>BullMQ</span>Why more workers can make a queue slower</a>
       <a href="notes/evidence/"><span>Receipts</span>What counts as proof that a test passed?</a>
