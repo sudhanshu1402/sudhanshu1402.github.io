@@ -3,8 +3,8 @@ const scenarios = [
     "id": "keel",
     "name": "keel",
     "model": "Recovery",
-    "headline": "Can an order survive a crash?",
-    "lead": "Stop a worker after it saves a simulated charge. Restart it and watch which step runs next.",
+    "headline": "Can a retry charge twice?",
+    "lead": "Pick when the worker stops. Crash it, then restart it to see what happens to the simulated order.",
     "test": "https://github.com/sudhanshu1402/keel/blob/1221c142d94919275a99a623e8c5dcb0840f7895/tests/recovery.test.ts#L43-L81",
     "art": [
       ".......##......",
