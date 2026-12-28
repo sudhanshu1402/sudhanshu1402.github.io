@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does a restarted worker have to wait? | Sudhanshu Singh</title>
+<meta name="description" content="Two workers, a saved file and a silent owner. A local measurement of how lease duration affects recovery.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/leases/">
+<meta property="og:title" content="Why does a restarted worker have to wait?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Two workers, a saved file and a silent owner. A local measurement of how lease duration affects recovery.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/leases/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/keel.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / Keel</div>
+<h1>Why does a restarted worker have to wait?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>A worker saves a report and disappears. A replacement is ready to finish the job. It has the report, it knows the next step, and it still has to wait.</p>
+<p>The missing piece is permission. A worker that has crashed looks a lot like a worker that’s slow to respond. If the replacement starts immediately, both could deliver the file.</p>
+<h2>Measure the wait</h2>
+<p>I gave a synthetic job a saved render step and a fresh lease, then stopped renewing it. Two workers checked for work every 10 milliseconds. I measured from the initial claim until a replacement finished the job.</p>
+<figure class="timings" aria-label="Median recovery time by lease length">
+  <div><span>50 ms lease</span><strong>55.4 ms</strong></div><meter min="0" max="225" value="55.4">55.4 ms</meter>
+  <div><span>200 ms lease</span><strong>209.6 ms</strong></div><meter min="0" max="225" value="209.6">209.6 ms</meter>
+  <figcaption>Median elapsed time, 25 local runs per group. Node.js 22.23.2 and Keel’s MemoryStore, two workers in one process.</figcaption>
+</figure>
+<p>Each time, one worker finished and returned the original render. The 200 ms lease added about 154 ms to the median wait. The extra time beyond expiry includes polling, scheduling and the work itself.</p>
+<p>This model starts the clock at the beginning of a lease. A real crash can happen near the end. It also leaves out process startup and database latency. The <a href="../../recovery/">separate process crash experiment</a> covers a different question, whether replay can duplicate a delivery.</p>
+<h2>Why not set it to 10 milliseconds?</h2>
+<p>Suppose the owner pauses for 15 milliseconds while it’s still working. A 10 ms lease can expire in that gap. The replacement sees an abandoned job. The original worker wakes up believing it still has permission.</p>
+<p>I’d look at the longest gaps between successful renewals under load before choosing a timeout. I also want the store to reject writes from an old owner after takeover. Even then, a request that already reached an external service needs a stable delivery key.</p>
+<div class="links"><a download href="trials.csv">Raw results ↓</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/bench/lease.mjs">Run the experiment ↗</a><a href="../../studio/#play">Try Keel →</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../drain/">Next note →</a></footer>
+</body></html>

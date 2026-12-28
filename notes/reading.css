@@ -9,3 +9,12 @@ code {display:block;background:#1c2d26;color:#e1f1bb;padding:clamp(16px,4vw,30px
 figcaption {margin:10px 0 0;font-size:15px;line-height:1.5}
 .links {margin-top:40px;flex-wrap:wrap;gap:16px}
 @media(max-width:380px){header.wrap{gap:6px;font-size:14px}.brand{font-size:16px}}
+
+article p a {text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--accent)}
+.timings {background:var(--flat);border-radius:14px;padding:clamp(18px,4vw,32px)}
+.timings div {display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:15px var(--mono)}
+.timings strong {font:550 clamp(24px,4vw,34px) var(--body);letter-spacing:-.05em}
+.timings meter {width:100%;display:block;appearance:none;border:none;background:var(--edge);height:11px;margin:10px 0 22px}
+.timings meter::-webkit-meter-bar {background:var(--edge);border:none;border-radius:0}
+.timings meter::-webkit-meter-optimum-value {background:var(--orange)}
+.timings meter::-moz-meter-bar {background:var(--orange)}
