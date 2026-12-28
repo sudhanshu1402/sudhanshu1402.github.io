@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What counts as proof that a test passed? | Sudhanshu Singh</title>
+<meta name="description" content="A successful command can be useless evidence. Look at which command ran and what happened next.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/evidence/">
+<meta property="og:title" content="What counts as proof that a test passed?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="A successful command can be useless evidence. Look at which command ran and what happened next.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/evidence/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/receipts.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / Receipts</div>
+<h1>What counts as proof that a test passed?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>An agent tells me the tests passed. The last command exited successfully. I’m still missing one detail. Was that command the test suite?</p>
+<figure><code>npm test           exit 1
+cat package.json   exit 0
+
+“Tests pass.”</code><figcaption>The second command read a file. The failed check still matters.</figcaption></figure>
+<h2>The last green line can mislead</h2>
+<p>In Receipts, a regression test puts exactly those two commands in a synthetic transcript. A successful file read can tell me that the manifest was accessible. It tells me nothing about whether the failing assertion was fixed. The claim remains unbacked.</p>
+<p>It would also be a mistake to reject every transcript containing a failed test. Finding a failure, editing the code and rerunning the same suite is the workflow I want to encourage.</p>
+<h2>Change one piece of evidence</h2>
+<figure><code>npm test           exit 1
+edit source        saved
+npm test           exit 0
+
+“Tests pass.”</code><figcaption>The relevant check ran again and its result changed.</figcaption></figure>
+<p>That second case lives beside the first in the test suite. Together the cases catch two opposite mistakes. One rule might trust any later success. Another might let the first failure outweigh a valid rerun forever.</p>
+<h2>Keep the claim small</h2>
+<p>A transcript can support a statement about a command that ran. It can’t establish that the suite covered every requirement, or that a service outside the session is healthy. When only one test file ran, I want the report to name that file.</p>
+<p>For a new rule, I’d start with two transcripts that differ by one event. If I can’t say why the verdict should change, I’m probably trying to extract more certainty than the evidence contains.</p>
+<div class="links"><a href="../../#demo/receipts">Check a claim ↗</a><a href="https://github.com/sudhanshu1402/receipts/blob/592c89b7be59dc0c929790ccd199ce50a1615067/tests/families.test.js#L222-L233">Read the regression cases ↗</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../replay/">Next note →</a></footer>
+</body></html>

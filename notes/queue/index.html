@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why more workers can make a queue slower | Sudhanshu Singh</title>
+<meta name="description" content="A worked example of the difference between starting more jobs and finishing more jobs.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/queue/">
+<meta property="og:title" content="Why more workers can make a queue slower">
+<meta property="og:type" content="article">
+<meta property="og:description" content="A worked example of the difference between starting more jobs and finishing more jobs.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/queue/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / BullMQ</div>
+<h1>Why more workers can make a queue slower</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>The API answers in 18 milliseconds. A report takes 94 seconds. Both numbers come from the same fictional incident. The API measures how long it took to accept the request. The person who asked for a report is timing the entire job.</p>
+<h2>Count completions first</h2>
+<p>At noon the queue holds 30 jobs. Each minute 60 arrive and only 30 finish. Five minutes later there are 180 unfinished jobs waiting in this simplified model. Starting more attempts only helps if it changes the completion rate.</p>
+<figure><code>60 in − 30 out = +30 per minute
+30 + (5 × 30) = 180 waiting</code><figcaption>A retry is another attempt at the same job.</figcaption></figure>
+<p>The renderer accepts up to 80 calls a minute. The workers send 120 attempts a minute in bursts. The logs show HTTP 429 responses. A second pool of workers could burn through the same allowance even earlier.</p>
+<h2>Share the budget</h2>
+<p>I’d pace the calls across the whole pool, including retries. An independent limit on each worker grows with every replica. If the renderer asks for a pause, honor it. Once the pause ends, stagger the waiting attempts so they don’t all land together.</p>
+<p>Suppose that buys 75 successful exports a minute. With arrivals holding steady at 60, the backlog shrinks by 15 each minute. The 180 waiting jobs take 12 minutes to clear. That’s a forecast under stated assumptions, not a measured improvement.</p>
+<h2>When I would add workers</h2>
+<p>If the renderer has headroom, the workers stay busy and completed jobs rise when I add a worker, concurrency may help. I’d still track the age of the oldest job. An average can look healthy while a small group of reports waits indefinitely.</p>
+<p>My Redis and BullMQ reference build uses a different example, simulated email delivery. Its producer sets three attempts and exponential backoff. That bounds retries for one job. A shared rate budget addresses the separate question of how many attempts all jobs can make together.</p>
+<div class="links"><a href="../../studio/">Investigate the incident ↗</a><a href="https://github.com/sudhanshu1402/distributed-queue-engine/blob/c03625555df01477731511a2cbbb36bcf4bb2586/src/queue/producer.ts">Read the queue producer ↗</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../evidence/">Next note →</a></footer>
+</body></html>
