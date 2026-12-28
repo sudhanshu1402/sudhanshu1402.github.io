@@ -52,7 +52,7 @@ HTML
 }
 
 shot home 0
-shot featured 800
-shot archive "${ARCHIVE_OFFSET:-1820}"
+shot featured 696
+shot archive "${ARCHIVE_OFFSET:-2350}"
 
 echo "wrote $OUT"
