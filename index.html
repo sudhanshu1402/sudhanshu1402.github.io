@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sudhanshu Singh | Backend Developer (Node.js, TypeScript)</title>
-    <meta name="description" content="Sudhanshu Singh is a backend developer (Node.js, TypeScript) building distributed systems, authentication infrastructure, and observability tooling. Featured systems, reference implementations, and a learning archive.">
+    <meta name="description" content="Sudhanshu Singh builds APIs and background jobs in Node.js and TypeScript. Try a workflow recovery demo and explore his open-source projects.">
     <meta name="color-scheme" content="dark light">
 
     <link rel="canonical" href="https://sudhanshu1402.github.io/">
-    <meta name="theme-color" content="#0f0c24" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -17,7 +17,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Sudhanshu Singh | Backend Developer">
-    <meta property="og:description" content="Distributed systems, auth infrastructure, observability, and LLM orchestration. A working archive of engineering projects.">
+    <meta property="og:description" content="Sudhanshu Singh builds APIs and background jobs in Node.js and TypeScript. Try a workflow recovery demo and explore his open-source projects.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sudhanshu1402.github.io/">
     <meta property="og:site_name" content="Sudhanshu Singh">
@@ -29,7 +29,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sudhanshu Singh | Backend Developer">
-    <meta name="twitter:description" content="Distributed systems, auth infrastructure, observability, and LLM orchestration.">
+    <meta name="twitter:description" content="Sudhanshu Singh builds APIs and background jobs in Node.js and TypeScript. Try a workflow recovery demo and explore his open-source projects.">
     <meta name="twitter:image" content="https://sudhanshu1402.github.io/assets/og-image.png">
 
     <!-- Structured data -->
@@ -51,169 +51,142 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="projects_data.js?v=v4"></script>
-    <style>
-:root{--bg:#f7f5ff;--fg:#1a1633;--fg2:#3a3556;--mut:#5d5878;--dim:#7d7896;--glass:rgba(255,255,255,.55);--gl2:rgba(255,255,255,.8);--edge:rgba(255,255,255,.9);--line:rgba(26,22,51,.08);
---b1:#ffb3d1;--b2:#b7c8ff;--b3:#b8f0dc;--b4:#ffe0a8;--red:#d6336c;--green:#12805c;--blue:#3b5bdb;--amber:#b35c00;
---sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk',var(--sans);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--maxw:1180px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c24;--fg:#f1efff;--fg2:#d9d5f5;--mut:#a9a3cc;--dim:#8a84b0;--glass:rgba(255,255,255,.06);--gl2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.14);--line:rgba(255,255,255,.08);--b1:#7a2e5c;--b2:#2d3f9e;--b3:#16664f;--b4:#7a5412;--red:#ff8fb1;--green:#6ee7b7;--blue:#9db4ff;--amber:#ffc978}}
-:root[data-theme="dark"]{--bg:#0f0c24;--fg:#f1efff;--fg2:#d9d5f5;--mut:#a9a3cc;--dim:#8a84b0;--glass:rgba(255,255,255,.06);--gl2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.14);--line:rgba(255,255,255,.08);--b1:#7a2e5c;--b2:#2d3f9e;--b3:#16664f;--b4:#7a5412;--red:#ff8fb1;--green:#6ee7b7;--blue:#9db4ff;--amber:#ffc978}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.sky i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.8;animation:drift 22s ease-in-out infinite alternate}
-.sky i:nth-child(1){width:520px;height:520px;background:var(--b1);left:-120px;top:-120px}
-.sky i:nth-child(2){width:600px;height:600px;background:var(--b2);right:-160px;top:-60px;animation-delay:-6s}
-.sky i:nth-child(3){width:560px;height:560px;background:var(--b3);right:10%;bottom:-220px;animation-delay:-12s}
-.sky i:nth-child(4){width:440px;height:440px;background:var(--b4);left:20%;bottom:-180px;animation-delay:-18s}
-@keyframes drift{to{transform:translate(80px,60px) scale(1.1)}}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:22px}
-nav{position:sticky;top:12px;z-index:5;margin:12px auto 0;max-width:calc(var(--maxw) - 48px)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:58px;padding:0 20px}
-nav .me{font:700 16px var(--disp);text-decoration:none}nav .me b{color:var(--red)}
-nav .sp{flex:1}nav a.l{white-space:nowrap;font:500 14px var(--sans);color:var(--mut);text-decoration:none}nav a.l:hover{color:var(--fg)}
-#theme{background:var(--gl2);border:1px solid var(--edge);color:var(--fg2);border-radius:999px;padding:6px 14px;font:500 13px var(--sans);cursor:pointer}
-.hero{padding:96px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.kick{display:inline-block;font:600 13px var(--sans);color:var(--fg2);background:var(--gl2);border:1px solid var(--edge);border-radius:999px;padding:6px 14px}
-h1{font:700 clamp(40px,6vw,76px)/1.02 var(--disp);margin:20px 0 20px;letter-spacing:-.035em}
-h1 em{font-style:normal;background:linear-gradient(100deg,var(--red),var(--blue) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--mut);font-size:18px;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{font:600 15px var(--sans);padding:12px 20px;border-radius:999px;text-decoration:none;background:var(--gl2);border:1px solid var(--edge)}
-.btn.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.btn:hover{transform:translateY(-1px)}
-.run{padding:22px 24px}
-.run h4{margin:0 0 14px;font:600 13px var(--sans);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
-.run ol{list-style:none;margin:0;padding:0}
-.run li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font:500 15px var(--sans);opacity:0;animation:tin .4s ease-out forwards}
-.run li+li{margin-top:6px}.run li b{margin-left:auto;font:600 12px var(--mono);padding:3px 9px;border-radius:999px;background:var(--gl2)}
-.run .ok b{color:var(--green)}.run .ko{background:color-mix(in srgb,var(--red) 12%,transparent)}.run .ko b{color:var(--red)}.run .re b{color:var(--amber)}
-.run .sep{font:600 12px var(--sans);color:var(--dim);padding:12px 12px 2px}
-.run .end{margin-top:14px;padding:12px;border-radius:12px;background:var(--fg);color:var(--bg);font:600 15px var(--sans);text-align:center;opacity:0;animation:tin .4s ease-out 4.2s forwards}
-@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 80px;overflow:hidden}
-.stats div{padding:24px;text-align:center}.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font:700 34px var(--disp);letter-spacing:-.02em}
-.stats span{font:13px var(--sans);color:var(--mut)}
-h2{font:700 40px var(--disp);margin:0 0 8px;letter-spacing:-.03em}
-.sub{color:var(--mut);margin:0 0 28px;max-width:46em}
-.sec{padding:24px 0 80px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{--acc:var(--blue);position:relative;padding:26px 26px 22px;overflow:hidden;transition:transform .25s}
-.card:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--acc);filter:blur(50px);opacity:.35;pointer-events:none}
-.card:hover{transform:translateY(-4px)}
-.card h3{font:700 23px var(--disp);margin:0 0 4px;letter-spacing:-.02em}.card h3 a{text-decoration:none}
-.card .tag{color:var(--fg2);margin:0 0 16px;font-size:15px}
-.ff{font:14px/1.6 var(--sans);margin:0 0 6px;display:grid;grid-template-columns:22px 1fr}
-.ff.x{color:var(--mut)}.ff.x:before{content:"✕";color:var(--red);font-weight:700}.ff.v:before{content:"✓";color:var(--green);font-weight:700}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
-.chip{font:500 12px var(--sans);color:var(--fg2);background:var(--gl2);border:1px solid var(--edge);border-radius:999px;padding:4px 11px}
-.links{display:flex;gap:16px;font:600 14px var(--sans)}.links a{text-decoration:none;border-bottom:2px solid var(--acc)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-#q{flex:1;min-width:220px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:999px;padding:13px 20px;color:var(--fg);font:15px var(--sans)}
-#q:focus{outline:2px solid var(--blue);outline-offset:2px}
-.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.fchips button{font:500 13px var(--sans);background:var(--glass);color:var(--fg2);border:1px solid var(--edge);border-radius:999px;padding:7px 14px;cursor:pointer;backdrop-filter:blur(10px)}
-.fchips button[aria-pressed="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
-.c-d{opacity:.6}
-.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.ai{display:block;text-decoration:none;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(12px);border-radius:16px;padding:14px 18px;transition:transform .15s}
-.ai:hover{transform:translateY(-2px)}
-.ai b{display:block;font:600 15px var(--sans);margin-bottom:2px}
-.ai span{font:12.5px var(--sans);color:var(--dim)}
-.empty{color:var(--mut);padding:20px 0}
-footer{padding:20px 0 60px}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:20px 26px;color:var(--mut);font:14px var(--sans)}footer .sp{flex:1}
-footer a{color:var(--fg2);text-decoration:none;font-weight:600}footer a:hover{color:var(--blue)}
-@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:56px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}nav a.l.h{display:none}nav .wrap{gap:14px;padding:0 14px}nav{margin:10px 12px 0}.wrap{padding:0 16px}h2{font-size:32px}}
-@media (prefers-reduced-motion:reduce){.sky i,.run li,.run .end{animation:none;opacity:1}.card,.btn{transition:none}html{scroll-behavior:auto}}
-    </style>
+    <link rel="stylesheet" href="site.css">
+    <script>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (['dark', 'light'].includes(theme)) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script defer src="projects_data.js?v=v4"></script>
+    <script defer src="site.js"></script>
 </head>
-<body>
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav class="glass"><div class="wrap">
-  <a class="me" href="#top">Sudhanshu Singh<b>.</b></a><span class="sp"></span>
-  <a class="l h" href="#systems">systems</a><a class="l h" href="#archive">archive</a>
-  <a class="l" href="https://sudhanshu1402.github.io/system-design-portal/">write-ups</a>
-  <a class="l" href="https://github.com/sudhanshu1402">github</a>
-  <button id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
-</div></nav>
-<main id="top" class="wrap">
-  <section class="hero">
-    <div>
-      <span class="kick">Backend developer · open to backend and platform roles</span>
-      <h1>I make backends that <em>survive the crash.</em></h1>
-      <p class="lede">Durable execution, job queues, auth for B2B tenants, tracing and LLM pipelines, in TypeScript. Started in data analysis at Policybazaar, which is where the systems questions got interesting.</p>
-      <div class="cta">
-        <a class="btn p" href="#systems">See the systems</a>
-        <a class="btn" href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn</a>
-        <a class="btn" href="https://github.com/sudhanshu1402">GitHub</a>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.8A9.2 9.2 0 0 1 9.2 3.2a9.2 9.2 0 1 0 11.6 11.6Z"/></symbol>
+</svg>
+<header class="wrap">
+  <a href="#top" class="brand" aria-label="Sudhanshu Singh, home">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M0 8 8 0h24L22 10H10l12 12h10l-10 10H0l10-10h3L0 9Z"/><path class="signal" d="M22 12h10v8H22z"/></svg>
+    Sudhanshu Singh
+  </a>
+  <nav aria-label="Main">
+    <a href="#systems">Projects</a>
+    <a href="#work">Work</a>
+    <a href="#archive">Archive</a>
+    <a class="external" href="https://github.com/sudhanshu1402">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+    <svg class="icon" aria-hidden="true"><use href="#sun" class="sun"/><use href="#moon" class="moon"/></svg>
+  </button>
+  <button type="button" class="menu" aria-controls="mobile-links" aria-expanded="false">Menu</button>
+  <nav id="mobile-links" aria-label="Mobile" hidden>
+    <a href="#systems">Projects</a><a href="#work">Work</a><a href="#archive">Archive</a>
+    <a href="https://github.com/sudhanshu1402">GitHub ↗</a>
+  </nav>
+</header>
+<main class="wrap" id="content">
+  <section class="intro" aria-labelledby="title">
+    <div class="summary">
+      <div class="eyebrow"><i></i>Backend developer</div>
+      <h1 id="title">I build backends<br>that <em>recover.<svg viewBox="0 0 290 20" aria-hidden="true"><path d="M4 16 Q115 -3 283 9 M245 10 Q211 10 167 17"/></svg></em></h1>
+      <p>I build APIs and background jobs at <strong>Testlify</strong> with Node.js and TypeScript. My open-source tools help workflows recover and keep AI agents in check.</p>
+      <div class="actions">
+        <a class="solid" href="mailto:sudhanshusingh1402@gmail.com">Email me<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="external" href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </div>
-    <div class="glass run" role="img" aria-label="A keel run: charge and reserve are saved, the process is killed at ship. On restart, charge and reserve replay from disk and ship runs once. The card is charged exactly once.">
-      <h4>keel · one order, one crash</h4>
-      <ol aria-hidden="true">
-        <li class="ok" style="animation-delay:.3s">Charge the card <b>saved</b></li>
-        <li class="ok" style="animation-delay:.7s">Reserve stock <b>saved</b></li>
-        <li class="ko" style="animation-delay:1.2s">Ship <b>process killed</b></li>
-        <li class="sep" style="animation-delay:1.9s">restart</li>
-        <li class="re" style="animation-delay:2.4s">Charge the card <b>replayed</b></li>
-        <li class="re" style="animation-delay:2.8s">Reserve stock <b>replayed</b></li>
-        <li class="ok" style="animation-delay:3.4s">Ship <b>done</b></li>
-      </ol>
-      <div class="end" aria-hidden="true">Card charged exactly once</div>
+    <figure aria-label="Interactive simulation of keel workflow recovery">
+      <div class="device" id="machine" data-state="ready">
+        <div class="plate" aria-hidden="true"><b>keel</b><span>Recovery demo</span><i class="vent"></i><i class="led"></i></div>
+        <div class="bezel">
+          <div class="screen">
+            <svg viewBox="0 0 90 88" class="parcel" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M7 22h9v-4h9v-4h9v-4h9V6h8v4h9v4h9v4h9v4h6v44h-9v4h-9v4h-9v4h-9v4h-8v-4h-9v-4h-9v-4h-9v-4H7Z"/>
+              <path fill="#16251d" d="M12 30h7v4h9v4h9v4h5v33h-7v-4h-9v-4h-9v-4h-5Zm36 12h6v-4h9v-4h9v-4h7v33h-6v4h-9v4h-9v4h-7Z"/>
+              <path fill="#16251d" d="M26 20h9v4h10v4h9v4h9v4h-9v-4h-9v-4h-9v-4H26Z"/>
+              <path fill="currentColor" d="M25 32h8v19h-8zM16 52h5v9h-5zM59 56h6v6h-6zM68 52h6v6h-6z"/>
+              <path fill="#16251d" d="M58 16h7v4h-8v4h-9v4h-9v4h-9v4h-8v-4h8v-4h9v-4h9v-4h10z"/>
+              <g class="seal"><path fill="#16251d" d="M52 49h34v36H52Z"/><path d="m57 66 8 8 16-18" stroke="currentColor" stroke-width="6" fill="none"/></g>
+            </svg>
+            <div role="status" aria-live="polite" aria-atomic="true">
+              <div class="tiny">Simulated order</div>
+              <strong id="demo-state">Charge saved</strong>
+              <div id="counters">1 charge · 0 shipments</div>
+            </div>
+          </div>
+        </div>
+        <div class="keys" aria-label="Demo controls">
+          <button type="button" id="crash" disabled>Crash worker</button>
+          <button type="button" id="restart" disabled>Restart</button>
+          <button type="button" id="reset" disabled aria-label="Reset demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+        </div>
+      </div>
+      <figcaption><span id="hint">Crash the worker, then restart it.</span><a class="external" href="https://github.com/sudhanshu1402/keel/blob/1221c142d94919275a99a623e8c5dcb0840f7895/tests/recovery.test.ts#L43-L81">View test<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+      <noscript>Enable JavaScript to try the simulation. The linked test shows how the workflow resumes after a crash.</noscript>
+    </figure>
+  </section>
+
+  <section class="section" id="systems">
+    <div class="section-head"><h2>Open source</h2><a class="external" href="https://github.com/sudhanshu1402">All repositories<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+    <div class="projects">
+      <article>
+        <a class="display disk" href="https://github.com/sudhanshu1402/keel" aria-label="keel on GitHub"><div aria-hidden="true"><i></i><span>keel</span></div></a>
+        <h3><a href="https://github.com/sudhanshu1402/keel">keel</a></h3>
+        <p>Resume a TypeScript workflow after a crash without repeating steps it already saved.</p>
+        <div class="links"><a href="https://github.com/sudhanshu1402/keel">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/keel">npm ↗</a></div>
+      </article>
+      <article>
+        <a class="display printer" href="https://github.com/sudhanshu1402/receipts" aria-label="receipts on GitHub"><div aria-hidden="true"><span><b>TESTS PASS</b><i>npm test</i><strong>FAILED</strong></span></div></a>
+        <h3><a href="https://github.com/sudhanshu1402/receipts">receipts</a></h3>
+        <p>Check an AI agent’s claims against its transcript, down to the test it said passed.</p>
+        <div class="links"><a href="https://github.com/sudhanshu1402/receipts">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/receipts">npm ↗</a></div>
+      </article>
+      <article>
+        <a class="display keycap" href="https://github.com/sudhanshu1402/nocap" aria-label="nocap on GitHub"><div aria-hidden="true"><span>?</span></div></a>
+        <h3><a href="https://github.com/sudhanshu1402/nocap">nocap</a></h3>
+        <p>Review risky commands in your terminal before Claude Code runs them.</p>
+        <div class="links"><a href="https://github.com/sudhanshu1402/nocap">Source ↗</a><a href="https://www.npmjs.com/package/@sudhanshu1402/nocap">npm ↗</a></div>
+      </article>
     </div>
   </section>
-  <section class="stats glass" aria-label="Numbers">
-    <div><b>0</b><span>runtime deps in keel</span></div>
-    <div><b>434 ms</b><span>to replay 20,000 steps (SQLite)</span></div>
-    <div><b id="n-sys">8</b><span>systems, each with a write-up or npm</span></div>
-    <div><b id="n-arch">84</b><span>builds in the archive</span></div>
+
+  <section class="section split" id="work">
+    <div><h2>At Testlify</h2><p class="role">Backend developer</p></div>
+    <div class="notes">
+      <article><h3>A slow query with the right indexes</h3><p>MongoDB was sorting whole documents in memory. I sped up the list API by reducing the data it had to sort.</p></article>
+      <article><h3>Retries without duplicate updates</h3><p>I built a renewal sync from Chargebee to HubSpot. A lock keeps jobs for the same subscription from overlapping. Idempotent writes make retries safe.</p></article>
+      <article><h3>Finding the failing service</h3><p>I built health checks inside our OpenTelemetry SDK to help identify which external service is failing.</p></article>
+    </div>
   </section>
-  <section class="sec" id="systems">
-    <h2>Systems</h2>
-    <p class="sub">Each one exists for a single failure. Three ship on npm. The rest are reference implementations, not production deployments, and every README says what it isn't.</p>
-    <div class="grid" id="sys"></div>
+  <section class="section split" id="reference">
+    <div><h2>Reference builds</h2><a class="external" href="https://sudhanshu1402.github.io/system-design-portal/">System design notes<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+    <div class="notes">
+      <details><summary>SAML and SCIM</summary><p>A tenant rotates a signing certificate. The sign-in flow reads the tenant configuration for each request so the next login can use the new certificate.</p><div class="links"><a href="https://github.com/sudhanshu1402/enterprise-auth-stack">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/auth-stack/">Design notes ↗</a></div></details>
+      <details><summary>Redis and BullMQ</summary><p>A slow email provider can hold an API request open. The API queues the work and returns immediately while a worker handles retries.</p><div class="links"><a href="https://github.com/sudhanshu1402/distributed-queue-engine">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/queue-engine/">Design notes ↗</a></div></details>
+      <details><summary>Regional writes in MongoDB</summary><p>A write targets the wrong region for a tenant. The service checks the region before storing the document and rejects a mismatch.</p><div class="links"><a href="https://github.com/sudhanshu1402/multi-region-mongo-patterns">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/mongo-sharding/">Design notes ↗</a></div></details>
+      <details><summary>OpenTelemetry and Pino</summary><p>A log line alone can be hard to trace. The logger includes trace and span IDs to connect a message to its request.</p><div class="links"><a href="https://github.com/sudhanshu1402/otel-sdk-node">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/tracing-sdk/">Design notes ↗</a></div></details>
+      <details><summary>Validating model output</summary><p>A model returns malformed output. The pipeline checks it against a schema before accepting a result.</p><div class="links"><a href="https://github.com/sudhanshu1402/llm-assessment-pipeline">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/llm-pipeline/">Design notes ↗</a></div></details>
+    </div>
   </section>
-  <section class="sec" id="archive">
-    <h2>Archive</h2>
-    <p class="sub">Everything else I've built while learning, across languages. Searchable.</p>
-    <div class="tools"><input id="q" type="search" placeholder="search projects, e.g. rust cli" aria-label="Search the archive"></div>
-    <div class="fchips" id="fc" role="group" aria-label="Filter by category"></div>
-    <div class="arch" id="arch"></div>
+  <section class="section" id="archive">
+    <div class="section-head"><h2>Archive</h2><span id="count" role="status"></span></div>
+    <div class="tools">
+      <label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></label>
+      <select id="category" aria-label="Filter by category"></select>
+    </div>
+    <div id="arch"></div>
+    <button id="more" aria-controls="arch" type="button" hidden>Show more</button>
+    <noscript>Enable JavaScript to search the project archive.</noscript>
   </section>
 </main>
-<footer><div class="wrap glass">
-  <span>Sudhanshu Singh · backend developer · sudhanshusingh1402@gmail.com</span><span class="sp"></span>
-  <a href="https://github.com/sudhanshu1402">github</a><a href="https://www.linkedin.com/in/sudhanshusingh1402/">linkedin</a><a href="https://www.npmjs.com/~sudhanshu1402">npm</a><a href="https://sudhanshu1402.github.io/system-design-portal/">system design</a>
-</div></footer>
-<script>
-const SYS=[{"name": "keel", "acc": "#58a6ff", "tag": "Durable execution for TypeScript. No server, no database, no build step.", "bad": ["the process dies right after the card is charged", "restart it naively and the customer pays twice"], "good": ["charge and reserve replay from disk", "ship runs once. the card is charged exactly once."], "chips": ["on npm", "zero runtime deps", "node >= 20"], "npm": true, "wu": null}, {"name": "nocap", "acc": "#f85149", "tag": "A plain-English terminal UI for Claude Code.", "bad": ["raw tool-call JSON scrolls past", "and you approve rm -rf without reading it"], "good": ["a readable feed of every action, narrated locally for zero tokens", "a Yes/No card before anything risky"], "chips": ["on npm", "Claude Agent SDK", "node >= 22"], "npm": true, "wu": null}, {"name": "receipts", "acc": "#3fb950", "tag": "Your AI says it fixed all nine files. This tells you it touched three.", "bad": ["the agent says \"tests pass\"", "but npm test failed in the same session"], "good": ["every claim checked against the tool calls in its transcript", "unbacked claim caught: the turn stops, exit 2"], "chips": ["on npm", "Claude Code plugin", "zero deps"], "npm": true, "wu": null}, {"name": "enterprise-auth-stack", "acc": "#bc8cff", "tag": "SAML 2.0 and SCIM 2.0 for B2B tenants.", "bad": ["the tenant's IdP rotates its signing certificate", "a cached SAML strategy keeps failing every login"], "good": ["IdP config resolved from Secrets Manager per request", "the rotated cert works on the very next login"], "chips": ["reference implementation", "in-memory user store", "Express + Passport"], "npm": false, "wu": "auth-stack"}, {"name": "distributed-queue-engine", "acc": "#d29922", "tag": "Background jobs on Redis and BullMQ.", "bad": ["a password-reset email takes 1.5 s to send", "and the request hangs open the whole time"], "good": ["enqueue, return 202 immediately", "a worker sends it, retrying at 5 s, then 10 s"], "chips": ["reference implementation", "simulated worker I/O", "BullMQ"], "npm": false, "wu": "queue-engine"}, {"name": "multi-region-mongo-patterns", "acc": "#39c5cf", "tag": "MongoDB Atlas zone sharding for data residency.", "bad": ["a USA user is written into an EU tenant", "and the data lands outside its jurisdiction"], "good": ["region leads the shard key: { region, tenantId }", "residency mismatch: 409, nothing stored"], "chips": ["reference implementation", "needs real Atlas zones", "GDPR, PDPL"], "npm": false, "wu": "mongo-sharding"}, {"name": "otel-sdk-node", "acc": "#ff7b72", "tag": "OpenTelemetry wiring for Node services.", "bad": ["a module is imported before sdk.start()", "it is never patched, and its spans silently vanish"], "good": ["the SDK boots before anything else loads", "trace_id and span_id stamped on every log line"], "chips": ["thin layer over sdk-node", "OTLP/gRPC", "Pino"], "npm": false, "wu": "tracing-sdk"}, {"name": "llm-assessment-pipeline", "acc": "#a5d6ff", "tag": "Schema-checked LLM output with provider failover.", "bad": ["the model returns almost-valid JSON, or two right answers", "and it quietly poisons the store"], "good": ["Zod rejects it before it counts as done", "primary fails: the chain re-runs on Gemini 1.5 Flash"], "chips": ["reference implementation", "mock job queue", "LangChain + Zod"], "npm": false, "wu": "llm-pipeline"}];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// theme
-(()=>{const b=document.getElementById('theme'),r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}
-if(t)r.dataset.theme=t;else r.removeAttribute('data-theme');
-b.onclick=()=>{const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');const n=cur==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}})();
-// systems
-document.getElementById('sys').innerHTML=SYS.map(s=>{const repo='https://github.com/sudhanshu1402/'+s.name;
-const ex=[`<a href="${repo}">source</a>`];if(s.npm)ex.push(`<a href="https://www.npmjs.com/package/@sudhanshu1402/${s.name}">npm</a>`);if(s.wu)ex.push(`<a href="https://sudhanshu1402.github.io/system-design-portal/${s.wu}/">write-up</a>`);
-return `<article class="card glass" style="--acc:${s.acc}"><h3><a href="${repo}">${esc(s.name)}</a></h3><p class="tag">${esc(s.tag)}</p>
-${s.bad.map(b=>`<p class="ff x">${esc(b)}</p>`).join('')}${s.good.map(b=>`<p class="ff v">${esc(b)}</p>`).join('')}
-<div class="chips">${s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><div class="links">${ex.join('')}</div></article>`}).join('');
-// archive
-(()=>{const D=(typeof PROJECT_DATA!=='undefined'?PROJECT_DATA:[]).filter(p=>!p.tier);document.getElementById('n-arch').textContent=D.length;
-const NM={Cpp:'C++',CSharp:'C#',Nodejs:'Node.js',Typescript:'TypeScript',Javascript:'JavaScript'};const nm=c=>NM[c]||c;
-const cats=[...new Set(D.map(p=>p.category))];let cat=null;const q=document.getElementById('q'),fc=document.getElementById('fc'),A=document.getElementById('arch');
-fc.innerHTML=['all',...cats].map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c==='all'}">${esc(c==='all'?'all':nm(c))} <span class="c-d">${c==='all'?D.length:D.filter(p=>p.category===c).length}</span></button>`).join('');
-fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c==='all'?null:b.dataset.c;fc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
-q.oninput=draw;function draw(){const t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const r=D.filter(p=>(!cat||p.category===cat)&&t.every(w=>[p.name,p.type,nm(p.category),p.difficulty].join(' ').toLowerCase().includes(w)));
-A.innerHTML=r.length?r.map(p=>`<a class="ai" href="${esc(p.actionUrl)}"><b>${esc(p.name)}</b><span>${esc(nm(p.category))} · ${esc(p.type)} · ${esc(p.difficulty)}</span></a>`).join(''):'<p class="empty">No match. Try fewer words.</p>'}draw()})();
-</script>
+<footer class="wrap">
+  <a class="contact" href="mailto:sudhanshusingh1402@gmail.com">sudhanshusingh1402@gmail.com<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  <div class="links"><a href="https://github.com/sudhanshu1402">GitHub ↗</a><a href="https://www.linkedin.com/in/sudhanshusingh1402/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
+</footer>
 </body>
 </html>

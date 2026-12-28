@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sudhanshu Singh">
-  <rect width="64" height="64" rx="14" fill="#0a0c10"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#232a35" stroke-width="1.5"/>
-  <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
-        font-family="'Space Grotesk', system-ui, sans-serif" font-size="34" font-weight="700" fill="#6ea8fe">S</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#171716" rx="8"/><path fill="#faf8f0" d="M4 12 12 4h24L26 14H14l12 12h10L26 36H4l10-10h3L4 13Z"/><path fill="#ff632f" d="M26 16h10v8H26z"/></svg>
