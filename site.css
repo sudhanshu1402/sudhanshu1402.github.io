@@ -487,3 +487,7 @@ figcaption {margin-top:19px}
   header:not(.bar) nav {gap:10px}
   header:not(.bar) nav a {font-size:14px}
 }
+
+.report-strip {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 22px;border-top:1px solid var(--line);padding:24px 0;font-size:17px;letter-spacing:-.02em}
+.report-strip a:last-child {font-size:15px;color:var(--accent);font-weight:500}
+.report-strip strong {font-weight:600}

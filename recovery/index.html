@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,000 worker crashes | Sudhanshu Singh</title>
+<meta name="description" content="How 250 extra deliveries hid inside 1,000 completed workflows. Explore the local Keel experiment and follow a two-tenant export through a crash.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/recovery/">
+<meta property="og:title" content="I stopped 1,000 workers. Every workflow finished. What went wrong?">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/recovery.jpg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sudhanshu1402.github.io/recovery/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css?v=crash1">
+<link rel="stylesheet" href="report.css">
+<script src="../studio/theme.js"></script>
+<script defer src="report.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../">← Sudhanshu Singh</a><a href="#film">Watch 1:00 ↓</a></header>
+<main class="wrap">
+<section id="experiment">
+  <div class="eyebrow"><i></i>Keel / Local crash experiment</div>
+  <h1>1,000 crashes.<br>250 <em>extra</em> deliveries.</h1>
+  <p class="intro-line">I killed a Node.js worker in each run. Every workflow finished after a restart. Counting the files told a different story.</p>
+  <div class="experiment-grid">
+    <div>
+      <h2>Where did the worker stop?</h2>
+      <div class="choices" role="group" aria-label="Crash point and duplicate protection">
+        <button data-case="before-request" aria-pressed="false">Before sending</button>
+        <button data-case="before-save" aria-pressed="false">Delivered, still unsaved</button>
+        <button data-case="after-save" aria-pressed="false">After saving</button>
+        <button data-case="no-dedupe" aria-pressed="true">Unsaved, protection off</button>
+      </div>
+    </div>
+    <div id="readout" aria-live="polite" aria-atomic="true">
+      <div class="eyebrow" id="caption">250 runs / Receiver ignores the key</div>
+      <div class="score"><strong id="delivered">500</strong> deliveries</div>
+      <div id="ruler" aria-hidden="true"><span></span><span></span></div>
+      <div class="scale"><span>0</span><span>250 expected</span><span>500</span></div>
+      <p id="verdict">500 attempts. Each retry created another file because the receiver ignored the original delivery key.</p>
+    </div>
+  </div>
+  <p class="small">Four groups of 250 runs. Synthetic files, Keel 1.0.2, FileStore, Node 22.23.2 on macOS arm64. Each worker received SIGKILL at a fixed point. These results cover process crashes on one machine.</p>
+  <div class="links"><a href="trials.csv" download>Raw results ↓</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/bench/crash.mjs">Crash harness ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/docs/CRASH-LAB.md">Reproduce the run ↗</a></div>
+</section>
+<section class="section" id="service">
+  <div class="eyebrow"><i></i>Case study / Node.js export service</div>
+  <h2>One file. Two attempts.</h2>
+  <p class="intro-line">I built a local API and worker to put that result to use. Two fictional tenants request an export with the same name. The first worker dies just after publishing a file.</p>
+  <div class="trace">
+    <div class="tenant-path"><strong>Blue</strong><span>Queued</span><span>Rendered</span><span>Published</span><span class="fault">Crash</span><span>Resumed</span><span>Reused</span></div>
+    <div class="tenant-path"><strong>Amber</strong><span>Queued</span><span>Rendered</span><span>Published</span></div>
+  </div>
+  <div class="story">
+    <div><h3>One queue entry</h3><p>The API looks up the tenant and request key together. Two simultaneous requests from Blue get the same job ID. Amber gets a different one.</p></div>
+    <div><h3>One published file</h3><p>The worker replays the saved render step. It only reuses an existing file when its delivery key and contents match. Each job ID connects the trace events.</p></div>
+    <div><h3>One owner</h3><p>Amber tries Blue’s ID. The API checks ownership before opening the file and returns 404. Blue gets its own CSV. The test checks both directions.</p></div>
+  </div>
+  <p class="small">The trace shows a recorded test run. The fixture uses local files, demo identities and a single worker at a time. A shared service would need authentication and a queue with leases.</p>
+  <div class="links"><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/examples/export-service.mjs">Read the service ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/examples/export-service.test.mjs">Follow the test ↗</a><a href="../studio/#play">Run Keel →</a></div>
+</section>
+<section class="section" id="film">
+  <div class="eyebrow"><i></i>60 seconds / Silent walkthrough</div>
+  <h2>Watch a worker recover.</h2>
+  <video controls playsinline preload="metadata" poster="cover.jpg" aria-label="One-minute walkthrough with on-screen captions" src="walkthrough.mp4"></video>
+  <details><summary>Read the walkthrough</summary><p>In the order simulation, I stop a worker after it saves a mock charge. A restart finishes shipping without another charge. Next I run Keel in the browser. The export pauses for review and resumes after approval. Finally I compare the local crash results. When a worker dies between delivery and saving, the receiver gets two attempts. Checking the key keeps one file. Ignoring it produces two.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="../">← Portfolio</a><a href="mailto:sudhanshusingh1402@gmail.com">Email Sudhanshu ↗</a></footer>
+</body></html>
