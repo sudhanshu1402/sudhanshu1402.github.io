@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On call | Sudhanshu Singh</title>
+<meta name="description" content="Investigate a stalled export queue, follow a request across services and run a real Keel workflow in your browser.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/studio/">
+<meta property="og:title" content="On call with Sudhanshu Singh">
+<meta property="og:description" content="The API is fast. The exports are late. Can you find the bottleneck?">
+<meta property="og:url" content="https://sudhanshu1402.github.io/studio/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/incident.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css?v=studio1">
+<link rel="stylesheet" href="studio.css">
+<script src="theme.js"></script>
+<script type="module" src="room.js"></script>
+</head>
+<body>
+<a class="skip" href="#incident">Skip to incident</a>
+<header class="wrap bar">
+  <a class="brand" href="../">← Sudhanshu Singh</a>
+  <a href="#incident">Incident</a><a href="#path">Request path</a><a href="#play">Run Keel</a>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to investigate the incident and run the samples.</noscript>
+<section id="incident">
+  <div class="eyebrow"><i></i>On call &nbsp; / &nbsp; simulation</div>
+  <h1>The API is fast.<br>The exports are <em>late.</em></h1>
+  <p class="lede">A report usually takes seconds. People have been waiting for minutes. Find where the work is piling up and try a fix.</p>
+  <div class="case">
+    <div class="console">
+      <div class="line"><span class="stamp">Exports / 12:00–12:05 UTC</span><span class="dot">Replay</span></div>
+      <div class="segments" role="group" aria-label="Evidence">
+        <button data-view="queue" aria-pressed="true">Queue</button><button data-view="logs" aria-pressed="false">Logs</button><button data-view="trace" aria-pressed="false">Trace</button>
+      </div>
+      <div aria-live="polite">
+        <div id="queue" class="evidence">
+          <div class="reading">180 <span>waiting</span></div>
+          <svg viewBox="0 0 460 133" role="img" aria-label="Waiting jobs rise from 30 to 180 over five minutes.">
+            <path d="M0 12H460M0 65H460M0 118H460" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 4"/>
+            <path d="M2 118L92 97L184 76L276 54L368 33L458 12V130H2Z" fill="#fe895c" fill-opacity=".12"/>
+            <path d="M2 118L92 97L184 76L276 54L368 33L458 12" stroke="#ff9665" stroke-width="3" fill="none"/>
+            <g fill="#ff9665"><circle cx="92" cy="97" r="4"/><circle cx="184" cy="76" r="4"/><circle cx="276" cy="54" r="4"/><circle cx="368" cy="33" r="4"/><circle cx="456" cy="12" r="4"/></g>
+          </svg>
+          <div class="line"><span>12:00</span><span>12:05</span></div>
+          <p>60 new jobs/min · 30 finished/min<br>30 jobs were already waiting at noon.</p>
+        </div>
+        <div id="logs" class="evidence" hidden>
+          <pre>12:04:31  api     POST /exports
+          202     job #42
+12:04:32  worker  job #17
+          <mark>429</mark>     renderer
+          retry-after 2s
+12:04:32  worker  job #18
+          <mark>429</mark>     renderer
+12:04:34  worker  job #17
+          200     file ready</pre>
+          <p>The renderer allows 80 calls/minute. Workers are making 120 attempts/minute in bursts.</p>
+        </div>
+        <div id="trace" class="evidence" hidden>
+          <div class="reading">94.1 <span>seconds</span></div>
+          <div class="trace-bar"><span></span></div>
+          <dl><dt>API accepted</dt><dd>18 ms</dd><dt>Waiting for worker</dt><dd>92 s</dd><dt>Renderer + retry</dt><dd>2.06 s</dd><dt>MongoDB write</dt><dd>22 ms</dd></dl>
+          <p>One completed export, job #17. Most of its lifetime passed before a worker picked it up.</p>
+        </div>
+      </div>
+    </div>
+    <div class="decision">
+      <h2>What would you change?</h2>
+      <p>Compare the queue, logs and trace. Pick a first move.</p>
+      <div class="moves">
+        <button data-fix="workers">Double the worker count</button>
+        <button data-fix="index">Index the results collection</button>
+        <button data-fix="limit">Pace calls to the renderer</button>
+      </div>
+      <div id="finding" role="status"></div>
+      <button id="reset-case" hidden>Reset incident ↺</button>
+    </div>
+  </div>
+  <p class="fine">This incident uses fictional data. <a href="../notes/queue/">See the queue math ↗</a></p>
+</section>
+<section id="path" class="section">
+  <div class="eyebrow"><i></i>Architecture explorer</div>
+  <h2>Follow one <em>export.</em></h2>
+  <p class="lede">The request ends at the queue. The job keeps going. Switch between two sample traces to see where the time goes.</p>
+  <div class="segments route-choice" role="group" aria-label="Sample trace">
+    <button data-route="normal" aria-pressed="true">Normal run</button><button data-route="slow" aria-pressed="false">Incident run</button>
+  </div>
+  <div class="route" role="group" aria-label="Stages">
+    <button data-node="0"><span>API</span><b>Accept</b><small></small></button>
+    <button data-node="1"><span>Redis</span><b>Queue</b><small></small></button>
+    <button data-node="2"><span>Worker</span><b>Render</b><small></small></button>
+    <button data-node="3"><span>MongoDB</span><b>Save</b><small></small></button>
+  </div>
+  <div class="explain"><div role="status"><strong id="node-title"></strong><p id="node-note"></p></div><button id="advance">Next stage →</button></div>
+</section>
+<section id="play" class="section">
+  <div class="eyebrow"><i></i>Keel playground</div>
+  <h2>Run a real <em>workflow.</em></h2>
+  <p class="lede">Keel runs here in your browser. Give a sample export a few timeouts, or pause it for review. Each run starts in memory and disappears on reload.</p>
+  <div class="case play">
+    <div class="config">
+      <label>Workflow<select id="recipe"><option value="export">Export a CSV</option><option value="review">Export with review</option></select></label>
+      <label>Simulated render failures<select id="failures"><option value="0">None</option><option value="1" selected>Once</option><option value="2">Twice</option><option value="3">All three attempts</option></select></label>
+      <button class="solid" id="run">Run workflow →</button>
+      <div id="signal" hidden><p>The file is ready for review.</p><button class="solid" id="accept">Approve</button><button id="reject">Discard</button></div>
+    </div>
+    <div class="console output">
+      <div class="line"><span class="stamp">Keel 1.0.2 / MemoryStore</span><span id="status" role="status">Ready</span></div>
+      <div id="events" role="log">Run a sample to see step events.</div>
+      <pre id="result"></pre>
+    </div>
+  </div>
+  <p class="fine">Sample data only. No uploads or network calls during execution.</p>
+  <div class="links"><a href="workflows.js">Sample source ↗</a><a href="https://github.com/sudhanshu1402/keel/tree/39265615a6eff0c9cc32707efe6f4d8b2def7ebe">Keel source ↗</a><a href="../notes/replay/">How replay works ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><a href="../">← Portfolio</a><a href="mailto:sudhanshusingh1402@gmail.com">Email Sudhanshu ↗</a></footer>
+</body></html>

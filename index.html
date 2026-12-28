@@ -21,16 +21,16 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sudhanshu1402.github.io/">
     <meta property="og:site_name" content="Sudhanshu Singh">
-    <meta property="og:image" content="https://sudhanshu1402.github.io/assets/og-image.png">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="640">
-    <meta property="og:image:alt" content="Sudhanshu Singh, Backend Developer">
+    <meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/recovery.jpg">
+    <meta property="og:image:width" content="1774">
+    <meta property="og:image:height" content="887">
+    <meta property="og:image:alt" content="Ivory recovery console showing a pixel-art parcel">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sudhanshu Singh | Backend Developer">
     <meta name="twitter:description" content="Sudhanshu Singh builds APIs and background jobs in Node.js and TypeScript. Try a workflow recovery demo and explore his open-source projects.">
-    <meta name="twitter:image" content="https://sudhanshu1402.github.io/assets/og-image.png">
+    <meta name="twitter:image" content="https://sudhanshu1402.github.io/assets/share/recovery.jpg">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -51,7 +51,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="site.css?v=lab1">
+    <link rel="stylesheet" href="site.css?v=studio1">
     <script>
       try {
         const theme = localStorage.getItem('theme');
@@ -79,7 +79,7 @@
     Sudhanshu Singh
   </a>
   <nav aria-label="Main">
-    <a href="#systems">Projects</a>
+    <a href="studio/">On call</a><a href="#systems">Projects</a>
     <a href="#lab">Lab</a><a href="#work">Work</a>
     <a href="#archive">Archive</a>
     <a class="external" href="https://github.com/sudhanshu1402">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
@@ -89,7 +89,7 @@
   </button>
   <button type="button" class="menu" aria-controls="mobile-links" aria-expanded="false">Menu</button>
   <nav id="mobile-links" aria-label="Mobile" hidden>
-    <a href="#systems">Projects</a><a href="#lab">Lab</a><a href="#work">Work</a><a href="#archive">Archive</a>
+    <a href="studio/">On call</a><a href="#systems">Projects</a><a href="#lab">Lab</a><a href="#work">Work</a><a href="#archive">Archive</a>
     <a href="https://github.com/sudhanshu1402">GitHub ↗</a>
   </nav>
 </header>
@@ -134,6 +134,12 @@
       <figcaption><span id="hint">Crash the worker, then restart it.</span><button type="button" id="choose-crash">Choose crash point →</button></figcaption>
       <noscript>Enable JavaScript to try the simulation. The recovery test in the keel repository shows how the workflow resumes.</noscript>
     </figure>
+  </section>
+
+  <section class="field-guide" aria-label="Interactive backend examples">
+    <a href="studio/"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M1 24h10V18h10v4h10V9h9V4h11"/></svg></samp><span>Investigate an incident</span>↗</a>
+    <a href="studio/#path"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M3 14h46M14 7l7 7-7 7M31 7l7 7-7 7"/></svg></samp><span>Trace an export</span>↗</a>
+    <a href="studio/#play"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M9 4l10 10L9 24M25 23h18"/></svg></samp><span>Run Keel in your browser</span>↗</a>
   </section>
 
   <section class="section" id="systems">
@@ -224,6 +230,14 @@
           <a href="#reference">Explore the tracing example ↓</a>
         </details>
       </article>
+    </div>
+  </section>
+  <section class="section split" id="writing">
+    <div><h2>Engineering notes</h2><p class="role">Three decisions from my projects.</p></div>
+    <div class="reading-list">
+      <a href="notes/replay/"><span>Keel</span>What if the charge lands before the save?</a>
+      <a href="notes/queue/"><span>BullMQ</span>Why more workers can make a queue slower</a>
+      <a href="notes/evidence/"><span>Receipts</span>What counts as proof that a test passed?</a>
     </div>
   </section>
   <section class="section split" id="reference">

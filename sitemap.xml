@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sudhanshu1402.github.io/</loc>
-    <lastmod>2026-08-20</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -10,4 +9,8 @@
     <lastmod>2026-08-20</lastmod>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://sudhanshu1402.github.io/studio/</loc></url>
+  <url><loc>https://sudhanshu1402.github.io/notes/replay/</loc></url>
+  <url><loc>https://sudhanshu1402.github.io/notes/queue/</loc></url>
+  <url><loc>https://sudhanshu1402.github.io/notes/evidence/</loc></url>
 </urlset>

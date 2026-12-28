@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if the charge lands before the save? | Sudhanshu Singh</title>
+<meta name="description" content="A retry can repeat a side effect even when the workflow engine does everything right.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/replay/">
+<meta property="og:title" content="What if the charge lands before the save?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="A retry can repeat a side effect even when the workflow engine does everything right.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/replay/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/keel.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / Keel</div>
+<h1>What if the charge lands before the save?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>In the first version of a recovery demo, I stop a worker after it saves a mock charge. On restart the order ships. It’s a satisfying result, and it leaves out the moment I most want to test.</p>
+<h2>Move the crash one step earlier</h2>
+<p>Suppose the provider has already accepted the request. Its response is on the way back, but the worker disappears before recording the result. The provider has a charge. The workflow has an unfinished step.</p>
+<figure><code>Provider accepts charge     ✓
+Worker saves result         ?
+Worker restarts             ↻</code><figcaption>Both systems can be telling the truth.</figcaption></figure>
+<p>From the worker’s point of view, that history looks just like a request that never reached the provider. If I skip the step, I might ship an unpaid order. If I repeat it, I might charge twice.</p>
+<h2>Give the operation an identity</h2>
+<p>Keel gives each step a stable idempotency key. By default it combines the run ID and the step name. I can pass that key to a provider that recognizes repeated requests. A retry for that step then asks for the result of the same operation.</p>
+<p>The receiving side has to enforce this agreement. A fresh key on every attempt loses the connection. A new workflow run also gets a new default key. If two runs can represent the same purchase, the business operation needs an identity that survives both runs.</p>
+<h2>Two tests I keep separate</h2>
+<p>First I stop after the save and check that the saved step body never runs again. Then I stop before the save and check that two attempts still produce one effect. The first test exercises replay. The second exercises the receiver’s duplicate protection.</p>
+<p>In the simulation, select <strong>Before save</strong>. Run it twice, once with the key check enabled and once without it. The worker makes the same decision both times. Only the receiver changes.</p>
+<div class="links"><a href="../../#demo/keel">Move the crash point ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/39265615a6eff0c9cc32707efe6f4d8b2def7ebe/docs/LIMITATIONS.md">Read the delivery limits ↗</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../queue/">Next note →</a></footer>
+</body></html>
