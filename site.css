@@ -493,3 +493,17 @@ figcaption {margin-top:19px}
 .report-strip strong {font-weight:600}
 
 .inline-keel {color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+
+.pulse:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--flat);margin:8px 0 24px}
+.pulse div {flex:1 1 300px}
+.pulse-label {font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-right:14px}
+.pulse strong {font-size:17px;letter-spacing:-.4px;font-weight:550}
+.pulse small {display:block;color:var(--dim);font-size:14px;margin-top:4px}
+.pulse a {font-size:15px;font-weight:500}
+.pulse a:last-child {color:var(--accent)}
+@media(max-width:560px){
+  .pulse:not([hidden]) {padding:18px;gap:16px}
+  .pulse-label {display:block;margin:0 0 6px}
+  .pulse strong {font-size:16px}
+  .pulse a {font-size:14px}
+}

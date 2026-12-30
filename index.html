@@ -52,7 +52,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="site.css?v=notes2">
+    <link rel="stylesheet" href="site.css?v=pulse1">
     <script>
       try {
         const theme = localStorage.getItem('theme');
@@ -65,6 +65,7 @@
     <script defer src="demos.js?v=lab1"></script>
     <script defer src="lab/results.js"></script>
     <script defer src="lab/chart.js"></script>
+    <script defer src="pulse.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
@@ -147,6 +148,11 @@
     <a href="recovery/"><strong>1,000 worker crashes.</strong> How retries produced 250 extra deliveries in a local experiment ↗</a>
     <a href="recovery/#film">Watch in 60 seconds →</a>
   </div>
+
+  <aside id="pulse" class="pulse" aria-label="Pulse reliability report" data-origin="https://pulse-status.sudhanshusingh1402.workers.dev" hidden>
+    <div><span class="pulse-label">Pulse</span><strong id="pulse-summary"></strong><small id="pulse-sample"></small></div>
+    <a id="pulse-status">View status ↗</a><a id="pulse-lab">Stop a worker ↗</a>
+  </aside>
 
   <section class="section" id="systems">
     <div class="section-head"><h2>Open source</h2><a class="external" href="https://github.com/sudhanshu1402">All repositories<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
