@@ -8,21 +8,22 @@
   <title>Projects Playground · Sudhanshu Singh</title>
   <link rel="canonical" href="https://sudhanshu1402.github.io/playground/">
   <link rel="icon" href="../favicon.svg">
-  <link rel="stylesheet" href="play.css">
+  <link rel="stylesheet" href="play.css?v=labs">
   <script defer src="../scenarios.js"></script>
-  <script type="module" src="play.mjs"></script>
+  <script type="module" src="play.mjs?v=labs"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to projects</a>
 <header>
   <a class="brand" href="../"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M0 8 8 0h24L22 10H10l12 12h10l-10 10H0l10-10h3L0 9Z"/><path fill="#fa5825" d="M22 12h10v8H22z"/></svg>Sudhanshu Singh</a>
+  <a class="guide" href="https://sudhanshu1402.github.io/system-design-portal/">Architecture ↗</a>
   <a href="../" class="home">Portfolio ↗</a>
   <button id="theme" aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
 </header>
 <main id="content">
   <div class="intro">
     <h1>Projects Playground<span>.</span></h1>
-    <p>Six small projects you can run here. Start by taking a server offline.</p>
+    <p>Eleven projects to try in your browser. Start by taking a server offline.</p>
   </div>
   <noscript>Enable JavaScript to run the projects in this browser.</noscript>
   <section id="router" aria-labelledby="router-title">
@@ -47,9 +48,33 @@
   </section>
   <section aria-labelledby="tools-title" id="collection">
     <div class="section-head"><h2 id="tools-title">Pick a project</h2>
-      <div class="filter" role="group" aria-label="Filter projects"><button aria-pressed="true" data-kind="all">All</button><button aria-pressed="false" data-kind="tool">Tools</button><button aria-pressed="false" data-kind="challenge">Challenges</button></div>
+      <div class="filter" role="group" aria-label="Filter projects"><button aria-pressed="true" data-kind="all">All</button><button aria-pressed="false" data-kind="system">Systems</button><button aria-pressed="false" data-kind="tool">Tools</button><button aria-pressed="false" data-kind="challenge">Challenges</button></div>
     </div>
     <div class="grid">
+      <a class="tile" href="#stream" data-type="system">
+        <div class="art player" aria-hidden="true"><div><b></b><i></i></div></div>
+        <h3>Video streaming lab</h3><p>Seek in a video and inspect the bytes returned by a real HTTP range request.</p>
+      </a>
+      <a class="tile" href="#memory" data-type="system">
+        <div class="art chip" aria-hidden="true"><div><b></b><b></b><b></b><b></b></div></div>
+        <h3>Memory allocator</h3><p>Split a 1 KiB arena into blocks. Free neighboring blocks to make room.</p>
+      </a>
+      <a class="tile" href="#compress" data-type="tool">
+        <div class="art zipper" aria-hidden="true"><div><b></b><i></i></div></div>
+        <h3>File compressor</h3><p>Compress a file with gzip, compare sizes and save the result locally.</p>
+      </a>
+      <a class="tile" href="#risk" data-type="system">
+        <div class="art warning" aria-hidden="true"><div><b>!</b></div></div>
+        <h3>AI command risk</h3><p>See how nocap rates a proposed tool call without executing it.</p>
+      </a>
+      <a class="tile" href="#residency" data-type="system">
+        <div class="art globe" aria-hidden="true"><div><i></i><i></i><i></i></div></div>
+        <h3>Data residency</h3><p>Try a cross-region write and see when the residency rule blocks it.</p>
+      </a>
+      <a class="tile" href="https://sudhanshu1402.github.io/system-design-portal/" data-type="system">
+        <div class="art manuals" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+        <h3>Architecture docs</h3><p>Explore five system designs, their diagrams and the trade-offs behind them.</p>
+      </a>
       <a class="tile" href="#timestamp" data-type="tool">
         <div class="art clock" aria-hidden="true"><div class="dial"></div><div class="digital">00<span>:</span>00<span>:</span>00</div></div>
         <h3>Timestamp converter</h3><p>Translate Unix time, ISO dates and UTC. Copy the JSON result.</p>
@@ -70,7 +95,7 @@
         <div class="art typing" aria-hidden="true"><div><b>Q</b><b>W</b><b>E</b><b>R</b><b>T</b><b>Y</b></div></div>
         <h3>Typing sprint</h3><p>Type a short passage and measure speed and accuracy.</p>
       </a>
-      <a class="tile" href="https://pulse-status.sudhanshusingh1402.workers.dev/#experiment" data-type="challenge">
+      <a class="tile" href="https://pulse-status.sudhanshusingh1402.workers.dev/#experiment" data-type="system">
         <div class="art pulse" aria-hidden="true"><svg viewBox="0 0 220 110"><path d="M0 62H47L65 20L88 94L112 40L129 62H160L180 10L206 98L220 62"/></svg></div>
         <h3>Pulse recovery lab</h3><p>Stop a worker mid-order. Resume it with Keel and count the receipts.</p>
       </a>
