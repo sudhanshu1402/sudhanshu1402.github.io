@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Route requests, inspect a file, solve a Sudoku and try interactive backend experiments by Sudhanshu Singh.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Projects Playground · Sudhanshu Singh</title>
+  <link rel="canonical" href="https://sudhanshu1402.github.io/playground/">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="../scenarios.js"></script>
+  <script type="module" src="play.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to projects</a>
+<header>
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M0 8 8 0h24L22 10H10l12 12h10l-10 10H0l10-10h3L0 9Z"/><path fill="#fa5825" d="M22 12h10v8H22z"/></svg>Sudhanshu Singh</a>
+  <a href="../" class="home">Portfolio ↗</a>
+  <button id="theme" aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</header>
+<main id="content">
+  <div class="intro">
+    <h1>Projects Playground<span>.</span></h1>
+    <p>Six small projects you can run here. Start by taking a server offline.</p>
+  </div>
+  <noscript>Enable JavaScript to run the projects in this browser.</noscript>
+  <section id="router" aria-labelledby="router-title">
+    <div class="copy">
+      <span class="kicker">Go · Browser simulation</span>
+      <h2 id="router-title">Load balancer</h2>
+      <p>Each request goes to the next available server. Switch one off and send a batch to see where the traffic goes.</p>
+      <div class="actions"><button class="primary" id="burst">Send 12 requests</button><button id="once">Send one</button></div>
+      <div class="result" aria-live="polite" id="result">Ready to route. No real network traffic.</div>
+    </div>
+    <div class="machine">
+      <div class="machine-head"><span>Round robin</span><button id="clear">Reset</button></div>
+      <div class="wires">
+        <div class="counter"><b id="sent">0</b><small>Sent</small></div>
+        <svg viewBox="0 0 220 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 90 H48 C117 90 93 30 165 30 H220"/><path d="M0 90 H220"/><path d="M0 90 H48 C117 90 93 150 165 150 H220"/>
+        </svg>
+        <div id="nodes"></div>
+      </div>
+      <div class="machine-foot"><span id="online">3 online</span><span id="failed">0 rejected</span></div>
+    </div>
+  </section>
+  <section aria-labelledby="tools-title" id="collection">
+    <div class="section-head"><h2 id="tools-title">Pick a project</h2>
+      <div class="filter" role="group" aria-label="Filter projects"><button aria-pressed="true" data-kind="all">All</button><button aria-pressed="false" data-kind="tool">Tools</button><button aria-pressed="false" data-kind="challenge">Challenges</button></div>
+    </div>
+    <div class="grid">
+      <a class="tile" href="#timestamp" data-type="tool">
+        <div class="art clock" aria-hidden="true"><div class="dial"></div><div class="digital">00<span>:</span>00<span>:</span>00</div></div>
+        <h3>Timestamp converter</h3><p>Translate Unix time, ISO dates and UTC. Copy the JSON result.</p>
+      </a>
+      <a class="tile" href="#inspector" data-type="tool">
+        <div class="art files" aria-hidden="true"><div class="paper"></div><div class="lens"></div></div>
+        <h3>File inspector</h3><p>Check a file’s name, size and media type without uploading it.</p>
+      </a>
+      <a class="tile" href="#board" data-type="tool">
+        <div class="art board" aria-hidden="true"><div><i></i><i></i></div><div><i></i></div><div><i></i><i></i></div></div>
+        <h3>Kanban board</h3><p>Plan a release. Move work from backlog to shipped.</p>
+      </a>
+      <a class="tile" href="#sudoku" data-type="challenge">
+        <div class="art puzzle" aria-hidden="true"><div><b>4</b><b></b><b>7</b><b></b><b>5</b><b></b><b>9</b><b></b><b>2</b></div></div>
+        <h3>Sudoku solver</h3><p>Play a puzzle or ask the solver for the next move.</p>
+      </a>
+      <a class="tile" href="#typing" data-type="challenge">
+        <div class="art typing" aria-hidden="true"><div><b>Q</b><b>W</b><b>E</b><b>R</b><b>T</b><b>Y</b></div></div>
+        <h3>Typing sprint</h3><p>Type a short passage and measure speed and accuracy.</p>
+      </a>
+      <a class="tile" href="https://pulse-status.sudhanshusingh1402.workers.dev/#experiment" data-type="challenge">
+        <div class="art pulse" aria-hidden="true"><svg viewBox="0 0 220 110"><path d="M0 62H47L65 20L88 94L112 40L129 62H160L180 10L206 98L220 62"/></svg></div>
+        <h3>Pulse recovery lab</h3><p>Stop a worker mid-order. Resume it with Keel and count the receipts.</p>
+      </a>
+    </div>
+  </section>
+  <section class="systems" aria-labelledby="sys-title"><h2 id="sys-title">Backend simulations</h2><div id="cases"></div></section>
+</main>
+<footer><a href="../">← Portfolio</a><a href="https://github.com/sudhanshu1402/sudhanshu1402.github.io/tree/main/playground">View source ↗</a></footer>
+<dialog id="project" aria-labelledby="name">
+  <div class="inside">
+    <div class="topbar"><span class="kicker" id="origin"></span><button aria-label="Close project" id="close">×</button></div>
+    <h2 id="name"></h2><div id="workspace"></div>
+    <div class="end"><button id="copy">Copy project link</button><button id="restart">Reset example</button></div>
+  </div>
+</dialog>
+</body></html>
