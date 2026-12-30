@@ -507,3 +507,25 @@ figcaption {margin-top:19px}
   .pulse strong {font-size:16px}
   .pulse a {font-size:14px}
 }
+
+.play-strip {display:flex;align-items:center;gap:28px;padding:28px 30px;margin-bottom:38px;border-radius:18px;background:var(--flat);border:1px solid var(--line)}
+.play-strip svg {width:76px;stroke:var(--ink);stroke-width:2;fill:none;flex:none}
+.play-strip circle {fill:var(--orange);stroke:none}
+.play-strip strong {font-size:26px;font-weight:550;letter-spacing:-.045em}
+.play-strip small {display:block;color:var(--dim);font-size:16px;margin-top:4px}
+.play-strip span:last-child {margin-left:auto;color:var(--accent);white-space:nowrap;font-weight:500}
+@media(min-width:701px) and (max-width:1120px) {
+  header.wrap {gap:16px}
+  header nav {gap:16px}
+}
+@media(min-width:701px) and (max-width:900px) {
+  header.wrap {gap:10px}
+  header nav {gap:11px}
+  header nav a,header nav .external {font-size:14px}
+  header .brand {font-size:16px;gap:6px}
+}
+@media(max-width:700px) {
+  .play-strip {display:grid;gap:14px;padding:24px}
+  .play-strip svg {width:56px}
+  .play-strip span:last-child {margin-left:0}
+}
