@@ -1,3 +1,4 @@
+import { streamTool, memoryTool, compressorTool, riskTool, residencyTool } from './labs/tools.mjs';
 import { Pool, timestamp, conflict, puzzle, solve, score } from './core.mjs';
 
 const $ = id => document.getElementById(id);
@@ -286,6 +287,11 @@ function typingTool() {
   return () => clearInterval(timer);
 }
 const apps = new Map([
+  ['stream', ['Video streaming lab','HTTP · Byte ranges',streamTool]],
+  ['memory', ['Memory allocator','C++ · WebAssembly',memoryTool]],
+  ['compress', ['File compressor','Gzip · Local processing',compressorTool]],
+  ['risk', ['AI command risk','nocap · Local rules',riskTool]],
+  ['residency', ['Data residency','MongoDB · Simulated writes',residencyTool]],
   ['timestamp', ['Timestamp converter','Node.js · Browser version',timeTool]],
   ['inspector', ['File inspector','Node.js · Browser version',inspectTool]],
   ['board', ['Kanban board','JavaScript · Interactive board',boardTool]],
