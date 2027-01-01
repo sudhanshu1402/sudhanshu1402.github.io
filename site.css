@@ -529,3 +529,12 @@ figcaption {margin-top:19px}
   .play-strip svg {width:56px}
   .play-strip span:last-child {margin-left:0}
 }
+
+.intro .eyebrow {flex-wrap:wrap}
+.brief-link {margin-left:8px;font:500 15px/1.5 var(--body);color:var(--accent);text-transform:none;letter-spacing:-.025em}
+.request-links {display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:16px;font-weight:500;padding:21px 0;border-top:1px solid var(--line)}
+.request-links a:first-child {color:var(--accent)}
+@media(max-width:620px) {
+  .request-links {display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px}
+  .brief-link {margin-left:0}
+}

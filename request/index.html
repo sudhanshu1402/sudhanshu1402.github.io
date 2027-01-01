@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside a request · Sudhanshu Singh</title>
+<meta name="description" content="Follow an order through a backend. Inspect recorded timings, diagnose failures, try API requests and reproduce the benchmarks.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/request/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../studio/theme.js"></script>
+<script type="module" src="view.mjs"></script>
+</head>
+<body>
+<header><a href="../" class="brand"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 8 8 0h24L22 10H10l12 12h10l-10 10H0l10-10h3L0 9Z"/><path fill="#fa5825" d="M22 12h10v8H22z"/></svg>Sudhanshu Singh</a><a href="../brief/">In 60 seconds ↗</a></header>
+<main>
+<h1>Inside a request<span>.</span></h1>
+<nav aria-label="Tools"><a href="#trace">Trace explorer</a><a href="#interview">Interview</a><a href="#api">API playground</a><a href="#bench">Benchmarks</a></nav>
+<noscript>Enable JavaScript to try the tools. You can also download the <a href="samples.csv">measurements</a>.</noscript>
+<section id="trace" hidden>
+<div class="top"><h2>Where did the time go?</h2><select id="scenario" aria-label="Trace scenario"><option value="cold">Cache miss</option><option value="warm">Cache hit</option><option value="timeout">Read timeout</option></select></div>
+<div class="surface"><div class="strip"><b>GET /orders/42</b><span id="summary"></span></div>
+<div class="split"><div class="plot"><div id="axis"></div><div id="waterfall"></div></div>
+<aside id="detail" aria-live="polite"></aside></div></div>
+<p class="foot">Select a bar to see its events. Timings come from a local Node.js simulation with artificial delays. Overlapping bars run together. <a href="traces.json" download>Trace data ↓</a></p>
+</section>
+<section id="interview" hidden>
+<div class="top"><h2>Diagnose the incident.</h2><button class="flat" id="restart">Start over</button></div>
+<div class="surface split quiz"><div class="pad"><small id="round"></small><h3 id="question"></h3><p id="lead"></p><div id="facts"></div></div>
+<aside><div id="choices"></div><div id="feedback" aria-live="polite"></div></aside></div>
+<p class="foot">Three simulated cases. Think aloud, then pick one answer. Your score stays in this tab.</p>
+</section>
+<section id="api" hidden>
+<div class="top"><h2>Send an order twice.</h2><button class="flat" id="clear">Reset session</button></div>
+<div class="surface split forms">
+<form id="request" class="pad">
+<div class="line"><select id="method" aria-label="HTTP method"><option>POST</option><option>GET</option></select><code>/orders</code></div>
+<label>Demo identity<select id="role"><option value="writer">Read and write</option><option value="reader">Read only</option><option value="none">Signed out</option></select></label>
+<div class="pair"><label>Idempotency key<select id="key"><option>alpha</option><option>beta</option><option>gamma</option><option value="">Missing</option></select></label>
+<label>Quantity<input id="qty" type="number" value="2" step="any"></label></div>
+<div class="line"><button class="primary">Send request</button><button type="button" class="flat" id="tick">Advance 60 s</button></div>
+</form>
+<aside><small>Response</small><div id="response" aria-live="polite"></div><pre id="json"></pre><div id="history"></div></aside>
+</div>
+<p class="foot">Local simulation. Three permitted requests per minute across both roles. Time moves only when you advance it. Reuse a key with a different quantity to see a conflict. No data leaves this page.</p>
+</section>
+<section id="bench" hidden>
+<div class="top"><h2>What changed the latency?</h2><select id="workload" aria-label="Workload"><option value="reads">Two independent reads</option><option value="join">500 record lookups</option></select></div>
+<div class="surface">
+<div class="strip"><b>100 paired trials</b><select id="stat" aria-label="Statistic"><option value=".5">Median</option><option value=".95">95th percentile</option><option value=".99">99th percentile</option></select></div>
+<div class="split"><div class="pad" id="chart" aria-live="polite"></div><aside><small>Method</small><p id="methodText"></p><p id="runtime"></p></aside></div></div>
+<p class="foot">Synthetic inputs. Excluded 10 warm-up pairs for reads and 50 for lookups. Execution order alternated, with identical outputs checked on every run. Percentiles use nearest rank. <a href="samples.csv" download>Raw CSV ↓</a></p>
+<details><summary>Reproduce the measurements</summary><p>Download <a href="measure.mjs" download>measure.mjs</a> into an empty folder and run <code>node measure.mjs</code> with Node.js 22 or newer. It writes samples.csv and traces.json. Results depend on the machine and its load.</p></details>
+</section>
+
+</main>
+<footer><a href="../">← Portfolio</a><a href="../failure-lab/">Failure lab ↗</a><a href="https://github.com/sudhanshu1402">GitHub ↗</a></footer>
+</body>
+</html>

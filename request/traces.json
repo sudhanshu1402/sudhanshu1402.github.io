@@ -1,0 +1,236 @@
+{
+  "node": "v26.13.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "traces": {
+    "cold": [
+      {
+        "name": "GET /orders/42",
+        "parent": null,
+        "start": 0,
+        "events": [
+          {
+            "ms": 0.1,
+            "message": "Request accepted by gateway"
+          },
+          {
+            "ms": 299.8,
+            "message": "Response sent"
+          }
+        ],
+        "status": 200,
+        "end": 299.8
+      },
+      {
+        "name": "Session",
+        "parent": 0,
+        "start": 0.1,
+        "events": [
+          {
+            "ms": 14.6,
+            "message": "Demo session verified"
+          }
+        ],
+        "status": 200,
+        "end": 14.6
+      },
+      {
+        "name": "Order service",
+        "parent": 0,
+        "start": 14.6,
+        "events": [
+          {
+            "ms": 291.8,
+            "message": "Order assembled"
+          }
+        ],
+        "status": 200,
+        "end": 291.8
+      },
+      {
+        "name": "Cache",
+        "parent": 2,
+        "start": 14.7,
+        "events": [
+          {
+            "ms": 25.5,
+            "message": "No entry for order 42"
+          }
+        ],
+        "status": "MISS",
+        "end": 25.5
+      },
+      {
+        "name": "Order store",
+        "parent": 2,
+        "start": 25.5,
+        "events": [
+          {
+            "ms": 25.6,
+            "message": "Lookup started"
+          },
+          {
+            "ms": 291.8,
+            "message": "One row returned"
+          }
+        ],
+        "status": 200,
+        "end": 291.8
+      },
+      {
+        "name": "Shipping",
+        "parent": 2,
+        "start": 25.6,
+        "events": [
+          {
+            "ms": 102.7,
+            "message": "Delivery estimate ready"
+          }
+        ],
+        "status": 200,
+        "end": 102.7
+      }
+    ],
+    "warm": [
+      {
+        "name": "GET /orders/42",
+        "parent": null,
+        "start": 0,
+        "events": [
+          {
+            "ms": 0,
+            "message": "Request accepted by gateway"
+          },
+          {
+            "ms": 34.1,
+            "message": "Response sent"
+          }
+        ],
+        "status": 200,
+        "end": 34.1
+      },
+      {
+        "name": "Session",
+        "parent": 0,
+        "start": 0,
+        "events": [
+          {
+            "ms": 15.1,
+            "message": "Demo session verified"
+          }
+        ],
+        "status": 200,
+        "end": 15.1
+      },
+      {
+        "name": "Order service",
+        "parent": 0,
+        "start": 15.1,
+        "events": [],
+        "status": 200,
+        "end": 26.2
+      },
+      {
+        "name": "Cache",
+        "parent": 2,
+        "start": 15.1,
+        "events": [
+          {
+            "ms": 26.2,
+            "message": "Order 42 found"
+          }
+        ],
+        "status": "HIT",
+        "end": 26.2
+      }
+    ],
+    "timeout": [
+      {
+        "name": "GET /orders/42",
+        "parent": null,
+        "start": 0,
+        "events": [
+          {
+            "ms": 0,
+            "message": "Request accepted by gateway"
+          },
+          {
+            "ms": 434.4,
+            "message": "Response sent"
+          }
+        ],
+        "status": 504,
+        "end": 434.4
+      },
+      {
+        "name": "Session",
+        "parent": 0,
+        "start": 0,
+        "events": [
+          {
+            "ms": 15.1,
+            "message": "Demo session verified"
+          }
+        ],
+        "status": 200,
+        "end": 15.1
+      },
+      {
+        "name": "Order service",
+        "parent": 0,
+        "start": 15.1,
+        "events": [
+          {
+            "ms": 426.4,
+            "message": "Order unavailable"
+          }
+        ],
+        "status": 504,
+        "end": 426.4
+      },
+      {
+        "name": "Cache",
+        "parent": 2,
+        "start": 15.1,
+        "events": [
+          {
+            "ms": 26.2,
+            "message": "No entry for order 42"
+          }
+        ],
+        "status": "MISS",
+        "end": 26.2
+      },
+      {
+        "name": "Order store",
+        "parent": 2,
+        "start": 26.2,
+        "events": [
+          {
+            "ms": 26.2,
+            "message": "Lookup started"
+          },
+          {
+            "ms": 426.4,
+            "message": "Read budget exhausted"
+          }
+        ],
+        "status": 504,
+        "end": 426.4
+      },
+      {
+        "name": "Shipping",
+        "parent": 2,
+        "start": 26.3,
+        "events": [
+          {
+            "ms": 103.4,
+            "message": "Delivery estimate ready"
+          }
+        ],
+        "status": 200,
+        "end": 103.4
+      }
+    ]
+  }
+}
