@@ -21,7 +21,10 @@ test('the article medians match the local experiment', () => {
 test('all listed notes have a matching feed item, article, and sitemap entry', () => {
   const notes = [...read('index.html').matchAll(/href="(notes\/[a-z-]+\/)"/g)].map(m => m[1]);
   const rss = read('notes/feed.xml');
-  assert.equal(notes.length, 5);
+  assert.equal(notes.length, 7);
+  for (const slug of ['delivery', 'claims', 'leases', 'drain', 'replay', 'queue', 'evidence']) {
+    assert.ok(notes.includes('notes/' + slug + '/'));
+  }
   assert.equal(new Set(notes).size, notes.length);
   assert.equal(rss.match(/<item>/g).length, notes.length);
   for (const note of notes) {

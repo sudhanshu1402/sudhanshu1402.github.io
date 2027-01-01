@@ -35,8 +35,11 @@ Pending tasks    1</code><figcaption>At this point the worker should stop fetchi
 <h2>Control the order</h2>
 <p>I gave each task a gate. I requested shutdown, opened A’s gate and checked that the lock manager stayed open. Then I opened B’s gate and checked that shutdown closed the manager.</p>
 <p>The first check failed against the original code. It passed after the change. The backend was mocked, so this test covers the order of shutdown events. It doesn’t establish that Redis renewed a real lock.</p>
-<p>The next check I’d run is a job that lasts longer than its original lock, with a second worker watching for stalled work. I’d want to see the long job complete once and no second delivery.</p>
-<div class="links"><a href="https://github.com/taskforcesh/bullmq/pull/5462">Proposed patch and regression test ↗</a><a href="../queue/">Read about queue capacity →</a></div>
+<h2>Check the lock in Redis</h2>
+<p>I ran the same two-job scenario against my patch and the upstream Python 3.8.6 release. Each run used a fresh local Redis instance with persistence disabled. The first job finished during shutdown. The second held a 900 ms lock while another worker checked seven times for stalled jobs, 310 ms apart.</p>
+<p>In both runs the slow job stayed active for more than two lock durations. Its lock still had the same token before I released the job. Both jobs completed and the lock disappeared. This covers graceful shutdown on a single Redis instance.</p>
+<p>The maintainer closed <a href="https://github.com/taskforcesh/bullmq/pull/5462">my draft</a> because <a href="https://github.com/taskforcesh/bullmq/pull/5468">another contributor’s fix</a> had already landed.</p>
+<div class="links"><a href="https://github.com/taskforcesh/bullmq/releases/tag/vpy3.8.6">Python release ↗</a><a href="../queue/">Read about queue capacity →</a></div>
 </article></main>
 <footer class="wrap"><a href="../../#writing">← All notes</a><a href="../replay/">Next note →</a></footer>
 </body></html>

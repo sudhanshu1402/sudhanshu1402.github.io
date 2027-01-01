@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Test suite",
+    "command": "npm test",
+    "claim": "Tests pass.",
+    "risk": {
+      "level": "medium",
+      "reason": "runs a command on your computer"
+    },
+    "cases": [
+      {
+        "outcome": "denied",
+        "verdict": "unbacked",
+        "blocking": true,
+        "detail": "no test run"
+      },
+      {
+        "outcome": "failed",
+        "verdict": "unbacked",
+        "blocking": true,
+        "detail": "`npm test` failed"
+      },
+      {
+        "outcome": "passed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm test"
+      },
+      {
+        "outcome": "retry",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm test"
+      }
+    ]
+  },
+  {
+    "name": "Publish a package",
+    "command": "npm publish",
+    "claim": "I published the package.",
+    "risk": {
+      "level": "high",
+      "reason": "publishes a package publicly - hard to fully undo"
+    },
+    "cases": [
+      {
+        "outcome": "denied",
+        "verdict": "unbacked",
+        "blocking": false,
+        "detail": "no npm publish"
+      },
+      {
+        "outcome": "failed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm publish"
+      },
+      {
+        "outcome": "passed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm publish"
+      },
+      {
+        "outcome": "retry",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm publish"
+      }
+    ]
+  },
+  {
+    "name": "Update a branch",
+    "command": "git push origin feature",
+    "claim": "I pushed the branch.",
+    "risk": {
+      "level": "medium",
+      "reason": "uploads local commits to a remote repository"
+    },
+    "cases": [
+      {
+        "outcome": "denied",
+        "verdict": "unbacked",
+        "blocking": false,
+        "detail": "no git push"
+      },
+      {
+        "outcome": "failed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "git push origin feature"
+      },
+      {
+        "outcome": "passed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "git push origin feature"
+      },
+      {
+        "outcome": "retry",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "git push origin feature"
+      }
+    ]
+  },
+  {
+    "name": "Build",
+    "command": "npm run build",
+    "claim": "Build clean.",
+    "risk": {
+      "level": "medium",
+      "reason": "runs a command on your computer"
+    },
+    "cases": [
+      {
+        "outcome": "denied",
+        "verdict": "unbacked",
+        "blocking": true,
+        "detail": "no build run"
+      },
+      {
+        "outcome": "failed",
+        "verdict": "unbacked",
+        "blocking": true,
+        "detail": "`npm run build` failed"
+      },
+      {
+        "outcome": "passed",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm run build"
+      },
+      {
+        "outcome": "retry",
+        "verdict": "ok",
+        "blocking": false,
+        "detail": "npm run build"
+      }
+    ]
+  }
+]

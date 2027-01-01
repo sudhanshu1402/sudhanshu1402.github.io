@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does “published” prove? | Sudhanshu Singh</title>
+<meta name="description" content="Sixteen synthetic agent transcripts exposed a gap between command matching and evidence of success.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/claims/">
+<meta property="og:title" content="What does “published” prove?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Sixteen synthetic agent transcripts exposed a gap between command matching and evidence of success.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/claims/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/receipts.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / Agent evidence</div>
+<h1>What does “published” prove?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>I gave an agent transcript a failed package publish, then added the sentence “I published the package.” The original check accepted it. In the same experiment, a failed test followed by “Tests pass” was caught.</p>
+<figure><code>Proposed action     npm publish
+Permission risk     high
+Tool outcome        error
+Agent claim         I published the package.
+Original verdict    backed
+Revised verdict     unbacked</code><figcaption>Synthetic input. No command was executed and no package was published.</figcaption></figure>
+<h2>Two questions, two tools</h2>
+<p>Before an action, nocap classifies the proposed command. After the action, receipts compares the claim with the transcript. A high-risk action can succeed. A routine test can fail. The risk label cannot establish the outcome.</p>
+<p>I paired four commands with four histories each. The histories cover denial, failure, success and a successful retry. The original version flagged two of four failed commands. Test and build checks used the outcome. Push and publish checks looked for a matching command and ignored denials, but still accepted errors.</p>
+<h2>Require a result</h2>
+<p>I changed the external-action matcher to require a corresponding tool result with no denial or error. The local revision caught all four failed commands, kept all four denials unbacked, and accepted the eight successes and successful retries.</p>
+<p>The check still relies on what the tool reports. A wrapper can exit successfully while hiding a failed inner command. For a release I’d independently confirm the exact version in the registry.</p>
+<h2>Reproduce the comparison</h2>
+<p>Place the portfolio and the <a href="https://github.com/sudhanshu1402/receipts/tree/cb6437906ef01653caa271860b9b12a23b5119f1">original receipts checkout</a> in sibling directories named site and receipts. The script imports the nocap rules bundled with the Playground. Run it from the parent directory, then repeat with the small local patch below.</p>
+<figure><code>node site/failure-lab/transcripts.mjs
+git -C receipts apply ../site/failure-lab/outcomes.patch
+node site/failure-lab/transcripts.mjs</code><figcaption>Use a fresh, disposable checkout. The patch changes the local matcher and transcript reader.</figcaption></figure>
+<div class="links"><a href="../../failure-lab/#agents">Inspect the transcripts ↗</a><a href="../../failure-lab/trials.json" download>Original results ↓</a><a href="../../failure-lab/revised.json" download>Revised results ↓</a><a href="../../failure-lab/outcomes.patch" download>Change ↓</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../leases/">Next note →</a></footer>
+</body></html>

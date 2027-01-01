@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failure lab · Sudhanshu Singh</title>
+<meta name="description" content="Explore queue delivery, agent evidence and web monitoring through interactive backend failure simulations.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/failure-lab/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="lab.css">
+<script src="../studio/theme.js"></script>
+<script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<header><a href="../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 8 8 0h24L22 10H10l12 12h10l-10 10H0l10-10h3L0 9Z"/><path fill="#fa5825" d="M22 12h10v8H22z"/></svg>Sudhanshu Singh</a><a href="https://sudhanshu1402.github.io/system-design-portal/">System design ↗</a></header>
+<main>
+<h1>Failure lab<span>.</span></h1>
+<p>Follow a job through a crash. Inspect an agent’s claim. Catch a broken page that still returns HTTP 200.</p>
+<noscript>Enable JavaScript to run these simulations or read the <a href="../notes/delivery/">delivery study</a> and <a href="../notes/claims/">agent study</a>.</noscript>
+<nav aria-label="Experiments"><a href="#queue" aria-current="true">Queue</a><a href="#agents">AI agents</a><a href="#pulse">Pulse</a><a href="#cases">Case studies</a></nav>
+<section id="queue">
+<div class="panel">
+<div class="top"><h2>Delivery under load</h2><div class="actions"><button id="play" class="primary">Start</button><button id="step">Step</button><button id="reset">Reset</button><small id="tick">Tick 0</small></div></div>
+<div class="deck">
+<div class="stage">
+<div class="strip"><div><small>Accepted</small><strong id="accepted">0</strong></div><div><small>Pending</small><strong id="pending">0</strong></div><div><small>Rejected</small><strong id="rejected">0</strong></div><div><small>Repeats</small><strong id="dupes">0</strong></div></div>
+<div class="flow"><div class="pipe"></div></div>
+<div><div class="stat"><small>Pending jobs</small><small id="status">Ready</small></div>
+<svg class="chart" viewBox="0 0 480 72" preserveAspectRatio="none" role="img" aria-label="Pending jobs over the last 48 ticks"><polyline id="trend" fill="none" stroke="#fa5825" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg></div>
+</div>
+<div class="instruments">
+<label>Requests per tick <b id="rate">6</b><input id="load" type="range" min="0" max="20" value="6"></label>
+<label>Workers <b id="count">2</b><input id="workers" type="range" min="0" max="5" value="2"></label>
+<div class="toggles"><button id="redis">Cut Redis</button><button id="downstream">Stop sink</button><button id="crash">Lose one ack</button><button id="heal">Recover</button></div>
+<label class="check"><input id="safe" type="checkbox" checked>Deduplicate by job ID</label>
+<p id="saved">0 duplicate writes prevented</p>
+</div></div>
+<div class="log"><small>Trace</small><p id="trace" role="status"></p></div>
+</div>
+<p class="guide">Browser simulation · Each worker can finish four jobs per tick. A failed write retries after three ticks. Losing an acknowledgement leaves a job waiting for its lease to expire. Recover restores both services and scales to five workers.</p>
+</section>
+<section id="agents" hidden>
+<div class="grid">
+<article><small>Before · nocap</small><h2>Should it run?</h2>
+<label>Proposed action<select id="action"></select></label><pre id="command"></pre>
+<div class="result"><small id="level"></small><p id="reason"></p></div>
+</article>
+<article><small>After · receipts</small><h2>Does the claim hold?</h2>
+<label>Simulated outcome<select id="outcome"><option value="denied">Permission denied</option><option value="failed" selected>Command failed</option><option value="passed">Command succeeded</option><option value="retry">Failed, then succeeded</option></select></label>
+<pre id="claim"></pre><div class="result" aria-live="polite"><small id="assessment"></small><p id="why"></p></div>
+</article>
+<article class="wide"><h3>Where the checks disagree</h3><p>Try a failed publish. The recorded version of receipts accepts a matching command even when that command failed. Compare the outcome with the <a href="../notes/claims/">revised check</a>.</p>
+<p>Replay of 16 synthetic transcripts scored locally using <a href="https://github.com/sudhanshu1402/nocap/blob/be333eac6f77b9f42c8ace4cfea0c90c8e047db7/src/permission/riskClassifier.ts">nocap</a> and <a href="https://github.com/sudhanshu1402/receipts/blob/cb6437906ef01653caa271860b9b12a23b5119f1/src/families/outward.js">receipts</a>. No shell commands run. No AI service is contacted.</p></article>
+</div></section>
+<section id="pulse" hidden>
+<div class="grid">
+<article><small>Pulse · asset checks</small><h2>The homepage says 200.</h2><p>Keep the HTML intact and change a dependency.</p><label>Asset response<select id="asset"></select></label><pre id="packet"></pre></article>
+<article><small>Synthetic response</small><div class="result"><small>Page marker alone</small><h2 class="positive">Healthy</h2></div>
+<div class="result" role="status"><small>Page and assets</small><h2 id="detected"></h2><p id="diagnosis"></p></div></article>
+<article class="wide"><h3>What this catches</h3><p>The experiment samples CSS, JavaScript and images on the same origin. It checks the HTTP status, file type and first bytes within one eight-second window. A script that loads and then throws still needs a browser test.</p>
+<p>One local pass found 26 reachable assets across four pages. <a href="https://pulse-status.sudhanshusingh1402.workers.dev/">Public Pulse report ↗</a></p></article>
+</div></section>
+<section id="cases" hidden><div class="grid">
+<article><small>Queue recovery</small><h2>Every accepted job finished. Four were written twice.</h2>
+<p>300 requests, 40 rejections, 260 completed jobs. Losing four acknowledgements makes the two runs diverge.</p>
+<div class="result"><small>Without a stable key</small><div class="proof" id="plain"></div><small>With a stable key</small><div class="proof" id="keyed"></div></div>
+<button id="rerun">Replay 60 ticks</button><p id="bench" role="status"></p><a href="../notes/delivery/">Read the experiment and reproduce it ↗</a></article>
+<article><small>Agent reliability</small><h2>What does “published” prove?</h2>
+<p>Four claims tested against a denial, a failure, a success and a successful retry. Each transcript contains a single claim.</p>
+<div class="result"><small>Failed commands flagged</small><div class="proof">2 of 4 originally</div><small>With the revised check</small><div class="proof">4 of 4</div></div>
+<p>Tests and builds were caught. Push and publish both slipped through.</p><a href="../notes/claims/">See the checks and transcripts ↗</a></article>
+</div></section>
+</main>
+<footer>Local experiments · Synthetic data · <a href="../">Back to portfolio ↗</a></footer>
+</body></html>
