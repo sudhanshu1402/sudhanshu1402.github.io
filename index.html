@@ -52,7 +52,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="site.css?v=play1">
+    <link rel="stylesheet" href="site.css?v=request1">
     <script>
       try {
         const theme = localStorage.getItem('theme');
@@ -98,7 +98,7 @@
 <main class="wrap" id="content">
   <section class="intro" aria-labelledby="title">
     <div class="summary">
-      <div class="eyebrow"><i></i>Backend developer</div>
+      <div class="eyebrow"><i></i>Backend developer <a class="brief-link" href="brief/">60-second profile ↗</a></div>
       <h1 id="title">I build backends<br>that <em>recover.<svg viewBox="0 0 290 20" aria-hidden="true"><path d="M4 16 Q115 -3 283 9 M245 10 Q211 10 167 17"/></svg></em></h1>
       <p>I build APIs and background jobs at <strong>Testlify</strong> with Node.js and TypeScript. I also built <a class="inline-keel" href="studio/#play">Keel</a> to resume interrupted workflows.</p>
       <div class="actions">
@@ -143,6 +143,10 @@
     <a href="failure-lab/"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M3 14h46M14 7l7 7-7 7M31 7l7 7-7 7"/></svg></samp><span>Crash a queue worker</span>↗</a>
     <a href="studio/#play"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M9 4l10 10L9 24M25 23h18"/></svg></samp><span>Run Keel in your browser</span>↗</a>
   </section>
+
+  <div class="request-links">
+    <a href="request/">Trace an order →</a><a href="request/#interview">Try the interview</a><a href="request/#api">Send API requests</a><a href="request/#bench">Compare benchmarks</a>
+  </div>
 
   <div class="report-strip">
     <a href="recovery/"><strong>1,000 worker crashes.</strong> How retries produced 250 extra deliveries in a local experiment ↗</a>
@@ -239,7 +243,7 @@
         <details><summary>What does a health check miss?</summary>
           <div class="flow"><span>API responds</span><i></i><span>Check service</span><i></i><b>Timeout</b></div>
           <p>An API can respond while a dependency times out. Checking each service helps narrow the search. A healthy check alone can’t tell me why an earlier request failed. For that, I’d follow the trace.</p>
-          <a href="#reference">Explore the tracing example ↓</a>
+          <a href="request/">Inspect a request trace ↗</a>
         </details>
       </article>
     </div>
