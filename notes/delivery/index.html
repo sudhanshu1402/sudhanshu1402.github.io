@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did 260 jobs produce 264 writes? | Sudhanshu Singh</title>
+<meta name="description" content="Two simulated queues finish the same work. Four lost acknowledgements change the number of writes.">
+<link rel="canonical" href="https://sudhanshu1402.github.io/notes/delivery/">
+<meta property="og:title" content="How did 260 jobs produce 264 writes?">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Two simulated queues finish the same work. Four lost acknowledgements change the number of writes.">
+<meta property="og:url" content="https://sudhanshu1402.github.io/notes/delivery/">
+<meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css?v=studio1">
+<link rel="stylesheet" href="../reading.css">
+<script src="../../studio/theme.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
+<main class="wrap"><article>
+<div class="eyebrow"><i></i>Engineering notes / Queue recovery</div>
+<h1>How did 260 jobs produce 264 writes?</h1>
+<p class="byline">By Sudhanshu Singh</p>
+<p>I ran the same queue twice. Both runs accepted 260 jobs, both finished them all, and both drained on tick 36. Only one produced the right number of writes.</p>
+<figure class="timings" aria-label="Writes from two synthetic runs">
+<div><span>Write every attempt</span><strong>264</strong></div><meter min="0" max="264" value="264">264</meter>
+<div><span>Remember each job ID</span><strong>260</strong></div><meter min="0" max="264" value="260">260</meter>
+<figcaption>Same inputs, same failures. This is a deterministic queue model. Ticks are steps in the model, not measured seconds.</figcaption>
+</figure>
+<h2>The gap after a write</h2>
+<p>The sink stores a result. The worker crashes before confirming completion. Three ticks later the job becomes eligible for delivery again. The queue can tell that nobody confirmed it. Only the sink knows whether the result is already there.</p>
+<p>In the second run the sink remembers each job ID. A second delivery with the same ID returns success without a second write. In a database I’d enforce the key and the write in one transaction. For a remote service I’d check how long it keeps idempotency keys and whether that covers the longest possible retry.</p>
+<h2>Replay the failures</h2>
+<figure><code>Ticks 1–30   10 requests per tick, 2 workers
+Ticks 9–12   Redis offline, 40 rejected
+Ticks 18–22  Sink offline, retry after 3 ticks
+Ticks 31–60  No new work, 4 workers
+
+Lose one acknowledgement on ticks 4, 14, 24 and 32.</code></figure>
+<p>Each worker gets four jobs per tick. Pending work peaks at 95 in both runs. Watching backlog alone misses the four duplicate writes. I’d compare unique job IDs with actual effects at the sink.</p>
+<p>The fixture keeps every ID for the whole run. It does not model key eviction, partial transactions or network latency. The regression suite also exercises 512 combinations of service failures, worker counts and recovery.</p>
+<figure><code>node --test scripts/failure-lab.test.mjs</code><figcaption>Run from the portfolio checkout with Node.js 22. No database or service is needed.</figcaption></figure>
+<div class="links"><a href="../../failure-lab/">Crash a worker ↗</a><a href="../../failure-lab/queue.mjs" download>Queue model ↓</a><a href="../../failure-lab/delivery.csv" download>Both runs ↓</a></div>
+</article></main>
+<footer class="wrap"><a href="../../#writing">← All notes</a><a href="../claims/">Next note →</a></footer>
+</body></html>

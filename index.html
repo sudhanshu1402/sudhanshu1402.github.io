@@ -140,7 +140,7 @@
 
   <section class="field-guide" aria-label="Interactive backend examples">
     <a href="studio/"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M1 24h10V18h10v4h10V9h9V4h11"/></svg></samp><span>Investigate an incident</span>↗</a>
-    <a href="studio/#path"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M3 14h46M14 7l7 7-7 7M31 7l7 7-7 7"/></svg></samp><span>Trace an export</span>↗</a>
+    <a href="failure-lab/"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M3 14h46M14 7l7 7-7 7M31 7l7 7-7 7"/></svg></samp><span>Crash a queue worker</span>↗</a>
     <a href="studio/#play"><samp aria-hidden="true"><svg viewBox="0 0 52 28"><path d="M9 4l10 10L9 24M25 23h18"/></svg></samp><span>Run Keel in your browser</span>↗</a>
   </section>
 
@@ -245,8 +245,10 @@
     </div>
   </section>
   <section class="section split" id="writing">
-    <div><h2>Engineering notes</h2><p class="role"><a href="notes/feed.xml">RSS feed ↗</a> &nbsp; · &nbsp; <a href="#archive">Project archive ↓</a></p></div>
+    <div><h2>Engineering notes</h2><p class="role"><a href="failure-lab/#agents">AI agent lab ↗</a> &nbsp; · &nbsp; <a href="notes/feed.xml">RSS feed ↗</a> &nbsp; · &nbsp; <a href="#archive">Project archive ↓</a></p></div>
     <div class="reading-list">
+      <a href="notes/delivery/"><span>Queue / Experiment</span>How did 260 jobs produce 264 writes?</a>
+      <a href="notes/claims/"><span>AI / Experiment</span>What does “published” prove?</a>
       <a href="notes/leases/"><span>Keel / Experiment</span>Why does a restarted worker have to wait?</a>
       <a href="notes/drain/"><span>BullMQ / Debugging</span>One job finished. Why did the other lose its lock?</a>
       <a href="notes/replay/"><span>Keel</span>What if the charge lands before the save?</a>
@@ -255,7 +257,7 @@
     </div>
   </section>
   <section class="section split" id="reference">
-    <div><h2>Reference builds</h2><a class="external" href="https://sudhanshu1402.github.io/system-design-portal/">System design notes<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+    <div><h2>Reference builds</h2><a class="external" href="https://sudhanshu1402.github.io/system-design-portal/">Interactive design lab<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
     <div class="notes">
       <div class="reference-row"><details><summary>SAML and SCIM</summary><p>A tenant rotates a signing certificate. The sign-in flow reads the tenant configuration for each request so the next login can use the new certificate.</p><div class="links"><a href="https://github.com/sudhanshu1402/enterprise-auth-stack">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/auth-stack/">Design notes ↗</a></div></details><a class="try" href="#demo/enterprise-auth-stack" aria-label="Try enterprise-auth-stack demo">Try demo</a></div>
       <div class="reference-row"><details><summary>Redis and BullMQ</summary><p>A slow email provider can hold an API request open. The API queues the work and returns immediately while a worker handles retries.</p><div class="links"><a href="https://github.com/sudhanshu1402/distributed-queue-engine">Source ↗</a><a href="https://sudhanshu1402.github.io/system-design-portal/queue-engine/">Design notes ↗</a></div></details><a class="try" href="#demo/distributed-queue-engine" aria-label="Try distributed-queue-engine demo">Try demo</a></div>
