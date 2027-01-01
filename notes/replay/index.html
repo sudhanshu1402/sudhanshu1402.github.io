@@ -15,12 +15,29 @@
 <link rel="stylesheet" href="../../site.css?v=studio1">
 <link rel="stylesheet" href="../reading.css">
 <script src="../../studio/theme.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What if the charge lands before the save?",
+  "description": "A retry can repeat a side effect even when the workflow engine does everything right.",
+  "image": "https://sudhanshu1402.github.io/assets/share/keel.png",
+  "url": "https://sudhanshu1402.github.io/notes/replay/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sudhanshu1402.github.io/#person",
+    "name": "Sudhanshu Singh",
+    "url": "https://sudhanshu1402.github.io/brief/"
+  }
+}
+</script>
 </head><body>
 <header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
 <main class="wrap"><article>
 <div class="eyebrow"><i></i>Engineering notes / Keel</div>
 <h1>What if the charge lands before the save?</h1>
-<p class="byline">By Sudhanshu Singh</p>
+<p class="byline">By <a rel="author" href="../../brief/">Sudhanshu Singh</a> · Backend developer</p>
 <p>In the first version of a recovery demo, I stop a worker after it saves a mock charge. On restart the order ships. It’s a satisfying result, and it leaves out the moment I most want to test.</p>
 <h2>Move the crash one step earlier</h2>
 <p>Suppose the provider has already accepted the request. Its response is on the way back, but the worker disappears before recording the result. The provider has a charge. The workflow has an unfinished step.</p>
@@ -34,7 +51,7 @@ Worker restarts             ↻</code><figcaption>Both systems can be telling th
 <h2>Two tests I keep separate</h2>
 <p>First I stop after the save and check that the saved step body never runs again. Then I stop before the save and check that two attempts still produce one effect. The first test exercises replay. The second exercises the receiver’s duplicate protection.</p>
 <p>In the simulation, select <strong>Before save</strong>. Run it twice, once with the key check enabled and once without it. The worker makes the same decision both times. Only the receiver changes.</p>
-<div class="links"><a href="../../#demo/keel">Move the crash point ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/39265615a6eff0c9cc32707efe6f4d8b2def7ebe/docs/LIMITATIONS.md">Read the delivery limits ↗</a></div>
+<div class="links"><a href="../../recovery/#results">Compare the crash trials →</a><a href="../../#demo/keel">Move the crash point ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/39265615a6eff0c9cc32707efe6f4d8b2def7ebe/docs/LIMITATIONS.md">Read the delivery limits ↗</a></div>
 </article></main>
 <footer class="wrap"><a href="../../#writing">← All notes</a><a href="../queue/">Next note →</a></footer>
 </body></html>

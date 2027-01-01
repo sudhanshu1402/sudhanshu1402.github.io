@@ -15,12 +15,29 @@
 <link rel="stylesheet" href="../../site.css?v=studio1">
 <link rel="stylesheet" href="../reading.css">
 <script src="../../studio/theme.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why does a restarted worker have to wait?",
+  "description": "Two workers, a saved file and a silent owner. A local measurement of how lease duration affects recovery.",
+  "image": "https://sudhanshu1402.github.io/assets/share/keel.png",
+  "url": "https://sudhanshu1402.github.io/notes/leases/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sudhanshu1402.github.io/#person",
+    "name": "Sudhanshu Singh",
+    "url": "https://sudhanshu1402.github.io/brief/"
+  }
+}
+</script>
 </head><body>
 <header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
 <main class="wrap"><article>
 <div class="eyebrow"><i></i>Engineering notes / Keel</div>
 <h1>Why does a restarted worker have to wait?</h1>
-<p class="byline">By Sudhanshu Singh</p>
+<p class="byline">By <a rel="author" href="../../brief/">Sudhanshu Singh</a> · Backend developer</p>
 <p>A worker saves a report and disappears. A replacement is ready to finish the job. It has the report, it knows the next step, and it still has to wait.</p>
 <p>The missing piece is permission. A worker that has crashed looks a lot like a worker that’s slow to respond. If the replacement starts immediately, both could deliver the file.</p>
 <h2>Measure the wait</h2>

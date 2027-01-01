@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1,000 worker crashes | Sudhanshu Singh</title>
-<meta name="description" content="How 250 extra deliveries hid inside 1,000 completed workflows. Explore the local Keel experiment and follow a two-tenant export through a crash.">
+<title>Node.js retries after a crash | Keel by Sudhanshu Singh</title>
+<meta name="description" content="A Node.js worker crashed after delivery but before saving. Across 250 local trials per case, checking the idempotency key cut file deliveries from 500 to 250.">
 <link rel="canonical" href="https://sudhanshu1402.github.io/recovery/">
 <meta property="og:title" content="I stopped 1,000 workers. Every workflow finished. What went wrong?">
 <meta property="og:image" content="https://sudhanshu1402.github.io/assets/share/recovery.jpg">
@@ -15,14 +15,64 @@
 <link rel="stylesheet" href="report.css">
 <script src="../studio/theme.js"></script>
 <script defer src="report.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<link rel="author" href="../brief/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://sudhanshu1402.github.io/recovery/#experiment",
+      "url": "https://sudhanshu1402.github.io/recovery/",
+      "headline": "1,000 crashes. 250 extra deliveries.",
+      "description": "A Node.js worker crashed after delivery but before saving. Across 250 local trials per case, checking the idempotency key cut file deliveries from 500 to 250.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://sudhanshu1402.github.io/#person",
+        "name": "Sudhanshu Singh",
+        "url": "https://sudhanshu1402.github.io/brief/"
+      },
+      "image": "https://sudhanshu1402.github.io/assets/share/recovery.jpg",
+      "mainEntity": {
+        "@id": "https://sudhanshu1402.github.io/recovery/#results"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://sudhanshu1402.github.io/recovery/#results",
+      "name": "Keel worker crash trials in Node.js",
+      "description": "1,000 local trials with synthetic files, grouped by crash point and whether the receiver checked the idempotency key. Each row records attempts and deliveries for one workflow.",
+      "url": "https://sudhanshu1402.github.io/recovery/",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://sudhanshu1402.github.io/#person",
+        "name": "Sudhanshu Singh",
+        "url": "https://sudhanshu1402.github.io/brief/"
+      },
+      "measurementTechnique": "SIGKILL at fixed points in a Node.js worker using Keel 1.0.2 and FileStore on macOS arm64.",
+      "variableMeasured": [
+        "attempts",
+        "deliveries"
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://sudhanshu1402.github.io/recovery/trials.csv"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="../">← Sudhanshu Singh</a><a href="#film">Watch 1:00 ↓</a></header>
+<header class="wrap"><a class="brand" href="../">← Portfolio</a><a href="#film">Watch 1:00 ↓</a></header>
 <main class="wrap">
 <section id="experiment">
   <div class="eyebrow"><i></i>Keel / Local crash experiment</div>
   <h1>1,000 crashes.<br>250 <em>extra</em> deliveries.</h1>
   <p class="intro-line">I killed a Node.js worker in each run. Every workflow finished after a restart. Counting the files told a different story.</p>
+  <p class="small" style="margin-top:14px">By <a rel="author" href="../brief/">Sudhanshu Singh</a> · Node.js and TypeScript</p>
   <div class="experiment-grid">
     <div>
       <h2>Where did the worker stop?</h2>
@@ -41,8 +91,13 @@
       <p id="verdict">500 attempts. Each retry created another file because the receiver ignored the original delivery key.</p>
     </div>
   </div>
+  <div id="results">
+    <h3>How do you retry a job without delivering twice?</h3>
+    <p class="intro-line">Reuse the same idempotency key on every attempt. The receiver has to remember that key and skip a write it already accepted.</p>
+    <p class="intro-line">I stopped the worker after delivery but before it saved the result. In 250 runs the receiver ignored the key and wrote 500 files. In another 250 runs it checked the key and wrote 250 files. Both groups made 500 attempts.</p>
+  </div>
   <p class="small">Four groups of 250 runs. Synthetic files, Keel 1.0.2, FileStore, Node 22.23.2 on macOS arm64. Each worker received SIGKILL at a fixed point. These results cover process crashes on one machine.</p>
-  <div class="links"><a href="trials.csv" download>Raw results ↓</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/bench/crash.mjs">Crash harness ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/HEAD/docs/CRASH-LAB.md">Reproduce the run ↗</a></div>
+  <div class="links"><a href="trials.csv" download>Raw results ↓</a><a href="https://github.com/sudhanshu1402/keel/blob/08da7e9c525572f864b5c3fde200f9ca1a4f6178/bench/crash.mjs">Crash harness ↗</a><a href="https://github.com/sudhanshu1402/keel/blob/08da7e9c525572f864b5c3fde200f9ca1a4f6178/docs/CRASH-LAB.md">Reproduce the run ↗</a></div>
 </section>
 <section class="section" id="service">
   <div class="eyebrow"><i></i>Case study / Node.js export service</div>

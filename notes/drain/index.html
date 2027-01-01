@@ -15,12 +15,29 @@
 <link rel="stylesheet" href="../../site.css?v=studio1">
 <link rel="stylesheet" href="../reading.css">
 <script src="../../studio/theme.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "One job finished. Why did the other lose its lock?",
+  "description": "How a graceful shutdown can stop lock renewal while work is still in flight, and how to test the ordering without a long sleep.",
+  "image": "https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png",
+  "url": "https://sudhanshu1402.github.io/notes/drain/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sudhanshu1402.github.io/#person",
+    "name": "Sudhanshu Singh",
+    "url": "https://sudhanshu1402.github.io/brief/"
+  }
+}
+</script>
 </head><body>
 <header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
 <main class="wrap"><article>
 <div class="eyebrow"><i></i>Engineering notes / BullMQ</div>
 <h1>One job finished. Why did the other lose its lock?</h1>
-<p class="byline">By Sudhanshu Singh</p>
+<p class="byline">By <a rel="author" href="../../brief/">Sudhanshu Singh</a> · Backend developer</p>
 <p>Two jobs are running. The worker gets a shutdown request. The first job finishes, the second is still busy, and the worker stops renewing both locks.</p>
 <p>That’s the failure described in <a href="https://github.com/taskforcesh/bullmq/issues/5456">BullMQ’s Python worker issue</a>. The second job can finish its work and still fail to record completion if its lock expires.</p>
 <h2>Two meanings of empty</h2>
