@@ -15,12 +15,29 @@
 <link rel="stylesheet" href="../../site.css?v=studio1">
 <link rel="stylesheet" href="../reading.css">
 <script src="../../studio/theme.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How did 260 jobs produce 264 writes?",
+  "description": "Two simulated queues finish the same work. Four lost acknowledgements change the number of writes.",
+  "image": "https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png",
+  "url": "https://sudhanshu1402.github.io/notes/delivery/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sudhanshu1402.github.io/#person",
+    "name": "Sudhanshu Singh",
+    "url": "https://sudhanshu1402.github.io/brief/"
+  }
+}
+</script>
 </head><body>
 <header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
 <main class="wrap"><article>
 <div class="eyebrow"><i></i>Engineering notes / Queue recovery</div>
 <h1>How did 260 jobs produce 264 writes?</h1>
-<p class="byline">By Sudhanshu Singh</p>
+<p class="byline">By <a rel="author" href="../../brief/">Sudhanshu Singh</a> · Backend developer</p>
 <p>I ran the same queue twice. Both runs accepted 260 jobs, both finished them all, and both drained on tick 36. Only one produced the right number of writes.</p>
 <figure class="timings" aria-label="Writes from two synthetic runs">
 <div><span>Write every attempt</span><strong>264</strong></div><meter min="0" max="264" value="264">264</meter>
@@ -40,7 +57,7 @@ Lose one acknowledgement on ticks 4, 14, 24 and 32.</code></figure>
 <p>Each worker gets four jobs per tick. Pending work peaks at 95 in both runs. Watching backlog alone misses the four duplicate writes. I’d compare unique job IDs with actual effects at the sink.</p>
 <p>The fixture keeps every ID for the whole run. It does not model key eviction, partial transactions or network latency. The regression suite also exercises 512 combinations of service failures, worker counts and recovery.</p>
 <figure><code>node --test scripts/failure-lab.test.mjs</code><figcaption>Run from the portfolio checkout with Node.js 22. No database or service is needed.</figcaption></figure>
-<div class="links"><a href="../../failure-lab/">Crash a worker ↗</a><a href="../../failure-lab/queue.mjs" download>Queue model ↓</a><a href="../../failure-lab/delivery.csv" download>Both runs ↓</a></div>
+<div class="links"><a href="../../recovery/#results">Compare the crash trials →</a><a href="../../failure-lab/">Crash a worker ↗</a><a href="../../failure-lab/queue.mjs" download>Queue model ↓</a><a href="../../failure-lab/delivery.csv" download>Both runs ↓</a></div>
 </article></main>
 <footer class="wrap"><a href="../../#writing">← All notes</a><a href="../claims/">Next note →</a></footer>
 </body></html>

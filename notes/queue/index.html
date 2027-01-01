@@ -15,12 +15,29 @@
 <link rel="stylesheet" href="../../site.css?v=studio1">
 <link rel="stylesheet" href="../reading.css">
 <script src="../../studio/theme.js"></script>
+<meta name="author" content="Sudhanshu Singh">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why more workers can make a queue slower",
+  "description": "A worked example of the difference between starting more jobs and finishing more jobs.",
+  "image": "https://sudhanshu1402.github.io/assets/share/distributed-queue-engine.png",
+  "url": "https://sudhanshu1402.github.io/notes/queue/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sudhanshu1402.github.io/#person",
+    "name": "Sudhanshu Singh",
+    "url": "https://sudhanshu1402.github.io/brief/"
+  }
+}
+</script>
 </head><body>
 <header class="wrap"><a class="brand" href="../../">← Sudhanshu Singh</a><a href="../../#writing">All notes</a></header>
 <main class="wrap"><article>
 <div class="eyebrow"><i></i>Engineering notes / BullMQ</div>
 <h1>Why more workers can make a queue slower</h1>
-<p class="byline">By Sudhanshu Singh</p>
+<p class="byline">By <a rel="author" href="../../brief/">Sudhanshu Singh</a> · Backend developer</p>
 <p>The API answers in 18 milliseconds. A report takes 94 seconds. Both numbers come from the same fictional incident. The API measures how long it took to accept the request. The person who asked for a report is timing the entire job.</p>
 <h2>Count completions first</h2>
 <p>At noon the queue holds 30 jobs. Each minute 60 arrive and only 30 finish. Five minutes later there are 180 unfinished jobs waiting in this simplified model. Starting more attempts only helps if it changes the completion rate.</p>

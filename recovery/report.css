@@ -19,6 +19,8 @@ h1 {font-size:clamp(36px,6.1vw,86px);margin:20px 0 24px}
 #ruler.single span+span {opacity:.09}
 .scale {font:13px/1.4 var(--mono);margin:9px 0 18px;color:var(--dim)}
 #verdict {min-height:4.5em;max-width:30em;text-wrap:pretty}
+#results {margin:32px 0 20px}
+#results p {margin-top:12px}
 .small {color:var(--dim);font-size:15px;max-width:65ch}
 .links {flex-wrap:wrap;margin:22px 0 0;gap:14px 22px}
 .section h2 {margin:20px 0}

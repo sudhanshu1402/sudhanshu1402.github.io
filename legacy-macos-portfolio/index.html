@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sudhanshu Singh - Portfolio</title>
+  <title>Sudhanshu Singh | Archived macOS Portfolio</title>
+  <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -6649,9 +6650,8 @@
     /* ============================================================
        RESUME DOWNLOAD
        ============================================================ */
-    // resume.pdf is not in the repo, so check before promising a download.
     async function downloadResume() {
-      const url = 'https://sudhanshu1402.github.io/resume.pdf';
+      const url = 'https://sudhanshu1402.github.io/Sudhanshu-Singh.pdf';
       let ok = false;
       try {
         ok = (await fetch(url, { method: 'HEAD' })).ok;
@@ -6699,7 +6699,7 @@
         { match: /hobby|hobbies|fun|free time/i, reply: "Gaming 🎮, Anime, Space Exploration 🚀, and building AI frameworks for robots 🤖!" },
         { match: /age|old/i, reply: "Old enough to ship production code, young enough to still be excited about it! 😄" },
         { match: /stack|tech|language/i, reply: "Node.js · TypeScript · MongoDB · Redis · AWS · GCP · Azure · OpenAI · LangChain · Docker · Kubernetes" },
-        { match: /hire|available|freelance/i, reply: "Sudhanshu is always open to interesting opportunities! Reach out at sudhanshusingh1402@gmail.com 📧" },
+        { match: /hire|available|freelance/i, reply: "See Sudhanshu’s current portfolio at https://sudhanshu1402.github.io/ or contact sudhanshusingh1402@gmail.com 📧" },
         { match: /github/i, reply: "Check out github.com/sudhanshu1402 for my projects! 🐙" },
         { match: /thank|thanks/i, reply: "You're welcome! Let me know if you need anything else. 😊" },
         { match: /bye|exit|quit/i, reply: "Goodbye! Thanks for visiting Sudhanshu's portfolio! 👋" },
